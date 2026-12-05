@@ -21,7 +21,10 @@
   ],
   "use": [
    "usa",
-   "apri con"
+   "apri con",
+   "metti",
+   "appendi",
+   "posa"
   ],
   "inventory": [
    "cosa ho",

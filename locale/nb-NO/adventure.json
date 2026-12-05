@@ -21,7 +21,10 @@
   ],
   "use": [
    "bruk",
-   "lås opp med"
+   "lås opp med",
+   "legg",
+   "heng",
+   "sett"
   ],
   "inventory": [
    "hva har jeg",
