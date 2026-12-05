@@ -86,3 +86,26 @@ def test_the_picture(mini, words):
 def test_inner():
     assert inner('<svg viewBox="0 0 1 1"><g/></svg>') == "<g/>"
     assert inner("nothing") == ""
+
+
+def test_a_voice_speaks_with_its_lamp_lit(mini, words):
+    from ovos_skill_adventure.picture import compose
+    mini.data["voices"] = {"ai": {"picture": "on", "off": "off", "at": [700, 20, 60], "rooms": ["hall"],
+                                  "chatter": ["taunt"], "every": 3}}
+    mini.data["actions"].append({"go": "cellar", "voice": "ai", "say": "taunt"})
+    mini.texts["say"]["taunt"] = "I see you."
+    mini.pictures.update(on='<svg viewBox="0 0 100 100"><circle id="on" r="9" fill="red"/></svg>',
+                         off='<svg viewBox="0 0 100 100"><circle id="off" r="9" fill="#300"/></svg>')
+    g = mini.new_game()
+    e = Engine(mini, g, words)
+    assert 'id="voice-ai-off"' in compose(mini, e)          # in the hall the lamp is there, dark
+    e.handle("take the lamp")
+    assert e.voice is None
+    said = e.handle("go to the cellar")                      # a go rule: the room, then the voice
+    assert g["room"] == "cellar" and said.startswith("A cellar.") and said.endswith("I see you.")
+    assert e.voice == "ai"
+    assert "voice-ai" not in compose(mini, e)                # the lamp is in the hall only
+    e.handle("go to the hall")                               # move 3: it speaks up by itself
+    assert e.voice == "ai" and 'id="voice-ai-on"' in compose(mini, e)
+    e.handle("look")
+    assert e.voice is None

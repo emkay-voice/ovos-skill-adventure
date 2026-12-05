@@ -97,6 +97,7 @@ class Engine:
         self.a = adventure
         self.g = game
         self.w = words
+        self.voice = None        # who spoke the last answer: a voice of the adventure's, or the narrator (None)
 
     def _say(self, key, **values):
         """One of the engine's replies (a list: one of them, at random)."""
@@ -184,6 +185,7 @@ class Engine:
     def handle(self, utterance):
         """What was said -> what to answer (text). The game is changed in place."""
         said = normalize(utterance)
+        self.voice = None
         verb = self._verb(said)
         named = self._mentioned(said)
         if verb is None:
@@ -192,7 +194,22 @@ class Engine:
             return self._say("unknown")
         self.g["moves"] += 1
         handler = getattr(self, f"_{verb}", None)
-        return handler(named) if handler else self._say("unknown")
+        text = handler(named) if handler else self._say("unknown")
+        return self._chatter(text)
+
+    def _chatter(self, text):
+        """A voice that speaks up by itself now and then ("chatter": its lines, "every": so many moves)."""
+        if self.voice or self.g.get("won"):
+            return text
+        for name, voice in (self.a.data.get("voices") or {}).items():
+            every, lines = voice.get("every"), _list(voice.get("chatter"))
+            rooms = voice.get("rooms", "*")
+            if not every or not lines or (rooms != "*" and self.g["room"] not in rooms):
+                continue
+            if self.g["moves"] % int(every) == 0:
+                self.voice = name
+                return (text + " " + self.a.say(random.choice(lines))).strip()
+        return text
 
     # -- the verbs ---------------------------------------------------------------------
 
@@ -226,6 +243,8 @@ class Engine:
                 self.g["inventory"].remove(item)
             self.g.setdefault("gone", []).append(item)
         text = self.a.say(rule["say"]) if rule.get("say") else ""
+        if rule.get("voice") and text:
+            self.voice = rule["voice"]
         if rule.get("move"):
             text = (text + " " + self._enter(rule["move"])).strip()
         return text
@@ -276,7 +295,9 @@ class Engine:
             return self.a.say(self.a.data.get("dark_say", "")) or self._say("too_dark")
         rule, ok = self._rule("go", to)
         if rule and ok:
-            return self._do(rule) or self._enter(to)
+            # what happens on the way: said after the room, unless it took you somewhere else
+            text = self._do(rule)
+            return text if rule.get("move") else (self._enter(to) + " " + text).strip()
         return self._enter(to)
 
     def _enter(self, room):

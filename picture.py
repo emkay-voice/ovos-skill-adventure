@@ -15,7 +15,8 @@
 """The picture of where you are: the room, the things in it, what you carry.
 
 A room's picture is an SVG 800 x 500. A thing's picture is an SVG 100 x 100;
-the adventure says where in the room it is drawn ("at": [x, y, size]). The
+the adventure says where in the room it is drawn ("at": [x, y, size] - its
+top left corner, and how big). The
 engine puts them together as one plain SVG - no scripts, no animation, no
 images inside - so it shows on every screen, the Mark II's too."""
 import base64
@@ -58,6 +59,18 @@ def compose(adventure, engine, title=""):
             x, y, size = (list(at) + [100])[:3]
             parts.append(f'<g transform="translate({x} {y}) scale({size / 100:.3f})">'
                          f'{_defs_free(inner(pic), item)}</g>')
+    # a voice of the adventure's (a ship's computer with a red lamp): its picture where it is seen,
+    # lit while it speaks
+    for name, voice in (adventure.data.get("voices") or {}).items():
+        rooms = voice.get("rooms", "*")
+        if rooms != "*" and room not in rooms:
+            continue
+        pic = pics.get(voice.get("picture") if engine.voice == name else voice.get("off"))
+        at = voice.get("at")
+        if at and pic:
+            x, y, size = (list(at) + [100])[:3]
+            parts.append(f'<g transform="translate({x} {y}) scale({size / 100:.3f})">'
+                         f'{_defs_free(inner(pic), "voice-" + name)}</g>')
     # a dark room is seen by the light you carry: a cone, dark around it
     if data.get("dark"):
         parts.append('<defs><radialGradient id="torch" cx="0.5" cy="0.55" r="0.6">'

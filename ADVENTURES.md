@@ -69,8 +69,8 @@ the parts to play, and the volume (0–1; the player's setting of 30 % plays it 
   isn't). Without `take` it stays where it is.
 - `hidden`: not seen until a rule `show`s it. `visible`: `{"needs": ..., "unless": ...}`.
 - `light`: it lights up dark rooms when carried. `use_here`: it can be used without being carried.
-- `at`: `[x, y, size]` – where its picture is drawn on the room's picture (the centre, in the room's
-  800 x 500).
+- `at`: `[x, y, size]` – where its picture is drawn on the room's picture: its top left corner, in the
+  room's 800 x 500, and how big (100 is its own size).
 
 ### Conditions
 
@@ -94,6 +94,23 @@ about; `use` can have `on` – a thing or an exit id, or `*` for anything.
 - `room`: only in that room. `needs` / `unless`: conditions; if `needs` isn't met, `else` is said.
 - What happens: `set` (flags), `show` (hidden things), `give` (into the player's hands), `remove`
   (used up, gone), `move` (to a room), `say` (a text key).
+
+A `go` rule happens on the way in: the room is described first, then what the rule says – unless the
+rule `move`s you somewhere else.
+
+### Voices
+
+Someone in the adventure who talks – the ship's computer, a parrot, a ghost – with a picture that shows
+while it speaks, like a red lamp lighting up:
+
+```json
+"voices": {"computer": {"picture": "lamp_on", "off": "lamp_off", "at": [690, 30, 80], "rooms": ["bridge", "lab"],
+                        "chatter": ["computer_1", "computer_2"], "every": 4}}
+```
+
+- A rule with `"voice": "computer"` is said by it: its `picture` is shown while it speaks; otherwise
+  its `off` picture (both are optional). `rooms`: where it is seen and heard, or `"*"` for everywhere.
+- `chatter` and `every`: it speaks up by itself every so many moves, with one of these text keys.
 
 ### Hints
 
