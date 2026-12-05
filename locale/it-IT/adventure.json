@@ -1,48 +1,46 @@
 {
- "verbs": {
-  "look": [
-   "guarda",
-   "esamina",
-   "osserva",
-   "cos'è",
-   "leggi"
-  ],
-  "take": [
-   "prendi",
-   "raccogli",
-   "afferra"
-  ],
-  "go": [
-   "vai",
-   "vai a",
-   "nuota",
-   "nuota verso",
-   "sali",
-   "scendi"
-  ],
-  "use": [
-   "usa",
-   "apri con",
-   "metti",
-   "appendi",
-   "posa"
-  ],
-  "inventory": [
-   "cosa ho",
-   "cosa porto",
-   "le mie cose",
-   "inventario"
-  ],
-  "hint": [
-   "aiuto",
-   "un suggerimento",
-   "sono bloccato"
-  ],
-  "where": [
-   "dove sono",
-   "guardati intorno"
-  ]
- },
+ "verbs.look": [
+  "guarda",
+  "esamina",
+  "osserva",
+  "cos'è",
+  "leggi"
+ ],
+ "verbs.take": [
+  "prendi",
+  "raccogli",
+  "afferra"
+ ],
+ "verbs.go": [
+  "vai",
+  "vai a",
+  "nuota",
+  "nuota verso",
+  "sali",
+  "scendi"
+ ],
+ "verbs.use": [
+  "usa",
+  "apri con",
+  "metti",
+  "appendi",
+  "posa"
+ ],
+ "verbs.inventory": [
+  "cosa ho",
+  "cosa porto",
+  "le mie cose",
+  "inventario"
+ ],
+ "verbs.hint": [
+  "aiuto",
+  "un suggerimento",
+  "sono bloccato"
+ ],
+ "verbs.where": [
+  "dove sono",
+  "guardati intorno"
+ ],
  "quit": [
   "smetti di giocare",
   "esci dal gioco",
@@ -54,31 +52,29 @@
   "dall'inizio",
   "nuova partita"
  ],
- "say": {
-  "unknown": [
-   "Qui non so come farlo. Di' aiuto se sei bloccato."
-  ],
-  "nothing_special": "Non vedi niente di speciale.",
-  "not_here": "Qui non lo vedi.",
-  "have_it": "Hai già {name}.",
-  "cant_take": "Non puoi prenderlo.",
-  "taken": [
-   "Prendi {name}."
-  ],
-  "cant_go": "Non puoi andare di là.",
-  "locked": "È chiuso a chiave.",
-  "too_dark": "Di là è buio pesto. Ti serve della luce.",
-  "use_what": "Usare cosa?",
-  "nothing_happens": "Non succede niente.",
-  "carrying": "Hai {list}.",
-  "carrying_nothing": "Non porti niente.",
-  "no_hint": "Stai andando bene: continua a esplorare!",
-  "and": "e",
-  "no_adventures": "Non ho ancora avventure. Cercane una nello store.",
-  "which": "Quale avventura? Ho {list}.",
-  "list": "Ho queste avventure: {list}.",
-  "welcome_back": "Bentornato in {title}. Di' ricomincia per ripartire da capo.",
-  "bye": "La partita è salvata. Di' continua {title} per riprendere.",
-  "won": "Ce l'hai fatta in {moves} mosse. Bravo!"
- }
+ "say.unknown": [
+  "Qui non so come farlo. Di' aiuto se sei bloccato."
+ ],
+ "say.nothing_special": "Non vedi niente di speciale.",
+ "say.not_here": "Qui non lo vedi.",
+ "say.have_it": "Hai già {name}.",
+ "say.cant_take": "Non puoi prenderlo.",
+ "say.taken": [
+  "Prendi {name}."
+ ],
+ "say.cant_go": "Non puoi andare di là.",
+ "say.locked": "È chiuso a chiave.",
+ "say.too_dark": "Di là è buio pesto. Ti serve della luce.",
+ "say.use_what": "Usare cosa?",
+ "say.nothing_happens": "Non succede niente.",
+ "say.carrying": "Hai {list}.",
+ "say.carrying_nothing": "Non porti niente.",
+ "say.no_hint": "Stai andando bene: continua a esplorare!",
+ "say.and": "e",
+ "say.no_adventures": "Non ho ancora avventure. Cercane una nello store.",
+ "say.which": "Quale avventura? Ho {list}.",
+ "say.list": "Ho queste avventure: {list}.",
+ "say.welcome_back": "Bentornato in {title}. Di' ricomincia per ripartire da capo.",
+ "say.bye": "La partita è salvata. Di' continua {title} per riprendere.",
+ "say.won": "Ce l'hai fatta in {moves} mosse. Bravo!"
 }

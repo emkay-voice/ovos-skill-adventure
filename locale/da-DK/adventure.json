@@ -1,58 +1,56 @@
 {
- "verbs": {
-  "look": [
-   "kig",
-   "kig på",
-   "se på",
-   "se",
-   "undersøg",
-   "hvad er",
-   "læs"
-  ],
-  "take": [
-   "tag",
-   "tage",
-   "saml op",
-   "samle op",
-   "hent",
-   "snup"
-  ],
-  "go": [
-   "gå",
-   "gå til",
-   "gå ind i",
-   "svøm",
-   "svøm til",
-   "kravl",
-   "klatre"
-  ],
-  "use": [
-   "brug",
-   "bruge",
-   "lås op med",
-   "sæt",
-   "læg",
-   "hæng"
-  ],
-  "inventory": [
-   "hvad har jeg",
-   "hvad bærer jeg",
-   "hvad har jeg på mig",
-   "mine ting",
-   "inventar"
-  ],
-  "hint": [
-   "hjælp",
-   "et hint",
-   "giv mig et hint",
-   "jeg sidder fast"
-  ],
-  "where": [
-   "hvor er jeg",
-   "kig dig omkring",
-   "se dig omkring"
-  ]
- },
+ "verbs.look": [
+  "kig",
+  "kig på",
+  "se på",
+  "se",
+  "undersøg",
+  "hvad er",
+  "læs"
+ ],
+ "verbs.take": [
+  "tag",
+  "tage",
+  "saml op",
+  "samle op",
+  "hent",
+  "snup"
+ ],
+ "verbs.go": [
+  "gå",
+  "gå til",
+  "gå ind i",
+  "svøm",
+  "svøm til",
+  "kravl",
+  "klatre"
+ ],
+ "verbs.use": [
+  "brug",
+  "bruge",
+  "lås op med",
+  "sæt",
+  "læg",
+  "hæng"
+ ],
+ "verbs.inventory": [
+  "hvad har jeg",
+  "hvad bærer jeg",
+  "hvad har jeg på mig",
+  "mine ting",
+  "inventar"
+ ],
+ "verbs.hint": [
+  "hjælp",
+  "et hint",
+  "giv mig et hint",
+  "jeg sidder fast"
+ ],
+ "verbs.where": [
+  "hvor er jeg",
+  "kig dig omkring",
+  "se dig omkring"
+ ],
  "quit": [
   "stop spillet",
   "stop eventyret",
@@ -67,33 +65,31 @@
   "fra begyndelsen",
   "nyt spil"
  ],
- "say": {
-  "unknown": [
-   "Det ved jeg ikke, hvordan man gør her. Sig hjælp, hvis du sidder fast.",
-   "Hmm, prøv en anden måde. Sig hjælp for et hint."
-  ],
-  "nothing_special": "Du ser ikke noget særligt.",
-  "not_here": "Det kan du ikke se her.",
-  "have_it": "Du har allerede {name}.",
-  "cant_take": "Det kan du ikke tage.",
-  "taken": [
-   "Du tager {name}.",
-   "Taget: {name}."
-  ],
-  "cant_go": "Den vej kan du ikke gå.",
-  "locked": "Den er låst.",
-  "too_dark": "Det er bælgmørkt den vej. Du får brug for noget lys.",
-  "use_what": "Brug hvad?",
-  "nothing_happens": "Der sker ikke noget.",
-  "carrying": "Du har {list}.",
-  "carrying_nothing": "Du har ikke noget med dig.",
-  "no_hint": "Du klarer dig fint – bliv ved med at udforske!",
-  "and": "og",
-  "no_adventures": "Jeg har ingen eventyr endnu. Kig efter et i storen.",
-  "which": "Hvilket eventyr? Jeg har {list}.",
-  "list": "Jeg har disse eventyr: {list}.",
-  "welcome_back": "Velkommen tilbage til {title}. Sig start forfra for at begynde igen.",
-  "bye": "Dit spil er gemt. Sig fortsæt {title} for at spille videre.",
-  "won": "Du klarede det på {moves} træk. Godt gået!"
- }
+ "say.unknown": [
+  "Det ved jeg ikke, hvordan man gør her. Sig hjælp, hvis du sidder fast.",
+  "Hmm, prøv en anden måde. Sig hjælp for et hint."
+ ],
+ "say.nothing_special": "Du ser ikke noget særligt.",
+ "say.not_here": "Det kan du ikke se her.",
+ "say.have_it": "Du har allerede {name}.",
+ "say.cant_take": "Det kan du ikke tage.",
+ "say.taken": [
+  "Du tager {name}.",
+  "Taget: {name}."
+ ],
+ "say.cant_go": "Den vej kan du ikke gå.",
+ "say.locked": "Den er låst.",
+ "say.too_dark": "Det er bælgmørkt den vej. Du får brug for noget lys.",
+ "say.use_what": "Brug hvad?",
+ "say.nothing_happens": "Der sker ikke noget.",
+ "say.carrying": "Du har {list}.",
+ "say.carrying_nothing": "Du har ikke noget med dig.",
+ "say.no_hint": "Du klarer dig fint – bliv ved med at udforske!",
+ "say.and": "og",
+ "say.no_adventures": "Jeg har ingen eventyr endnu. Kig efter et i storen.",
+ "say.which": "Hvilket eventyr? Jeg har {list}.",
+ "say.list": "Jeg har disse eventyr: {list}.",
+ "say.welcome_back": "Velkommen tilbage til {title}. Sig start forfra for at begynde igen.",
+ "say.bye": "Dit spil er gemt. Sig fortsæt {title} for at spille videre.",
+ "say.won": "Du klarede det på {moves} træk. Godt gået!"
 }

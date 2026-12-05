@@ -1,47 +1,45 @@
 {
- "verbs": {
-  "look": [
-   "kijk",
-   "kijk naar",
-   "bekijk",
-   "onderzoek",
-   "wat is",
-   "lees"
-  ],
-  "take": [
-   "pak",
-   "raap op",
-   "neem"
-  ],
-  "go": [
-   "ga",
-   "ga naar",
-   "zwem",
-   "zwem naar",
-   "klim"
-  ],
-  "use": [
-   "gebruik",
-   "open met",
-   "leg",
-   "hang",
-   "zet"
-  ],
-  "inventory": [
-   "wat heb ik",
-   "wat draag ik",
-   "mijn spullen"
-  ],
-  "hint": [
-   "help",
-   "een hint",
-   "ik zit vast"
-  ],
-  "where": [
-   "waar ben ik",
-   "kijk om je heen"
-  ]
- },
+ "verbs.look": [
+  "kijk",
+  "kijk naar",
+  "bekijk",
+  "onderzoek",
+  "wat is",
+  "lees"
+ ],
+ "verbs.take": [
+  "pak",
+  "raap op",
+  "neem"
+ ],
+ "verbs.go": [
+  "ga",
+  "ga naar",
+  "zwem",
+  "zwem naar",
+  "klim"
+ ],
+ "verbs.use": [
+  "gebruik",
+  "open met",
+  "leg",
+  "hang",
+  "zet"
+ ],
+ "verbs.inventory": [
+  "wat heb ik",
+  "wat draag ik",
+  "mijn spullen"
+ ],
+ "verbs.hint": [
+  "help",
+  "een hint",
+  "ik zit vast"
+ ],
+ "verbs.where": [
+  "waar ben ik",
+  "kijk om je heen"
+ ],
  "quit": [
   "stop met spelen",
   "stop het spel",
@@ -53,31 +51,29 @@
   "vanaf het begin",
   "nieuw spel"
  ],
- "say": {
-  "unknown": [
-   "Dat weet ik hier niet te doen. Zeg help als je vastzit."
-  ],
-  "nothing_special": "Je ziet niets bijzonders.",
-  "not_here": "Dat zie je hier niet.",
-  "have_it": "Je hebt {name} al.",
-  "cant_take": "Dat kun je niet pakken.",
-  "taken": [
-   "Je pakt {name}."
-  ],
-  "cant_go": "Daar kun je niet heen.",
-  "locked": "Het zit op slot.",
-  "too_dark": "Het is daar pikdonker. Je hebt licht nodig.",
-  "use_what": "Wat gebruiken?",
-  "nothing_happens": "Er gebeurt niets.",
-  "carrying": "Je hebt {list}.",
-  "carrying_nothing": "Je hebt niets bij je.",
-  "no_hint": "Je doet het goed – blijf verkennen!",
-  "and": "en",
-  "no_adventures": "Ik heb nog geen avonturen. Zoek er een in de winkel.",
-  "which": "Welk avontuur? Ik heb {list}.",
-  "list": "Ik heb deze avonturen: {list}.",
-  "welcome_back": "Welkom terug bij {title}. Zeg opnieuw beginnen om opnieuw te starten.",
-  "bye": "Je spel is bewaard. Zeg ga verder met {title} om door te spelen.",
-  "won": "Het is je gelukt, in {moves} zetten. Goed gedaan!"
- }
+ "say.unknown": [
+  "Dat weet ik hier niet te doen. Zeg help als je vastzit."
+ ],
+ "say.nothing_special": "Je ziet niets bijzonders.",
+ "say.not_here": "Dat zie je hier niet.",
+ "say.have_it": "Je hebt {name} al.",
+ "say.cant_take": "Dat kun je niet pakken.",
+ "say.taken": [
+  "Je pakt {name}."
+ ],
+ "say.cant_go": "Daar kun je niet heen.",
+ "say.locked": "Het zit op slot.",
+ "say.too_dark": "Het is daar pikdonker. Je hebt licht nodig.",
+ "say.use_what": "Wat gebruiken?",
+ "say.nothing_happens": "Er gebeurt niets.",
+ "say.carrying": "Je hebt {list}.",
+ "say.carrying_nothing": "Je hebt niets bij je.",
+ "say.no_hint": "Je doet het goed – blijf verkennen!",
+ "say.and": "en",
+ "say.no_adventures": "Ik heb nog geen avonturen. Zoek er een in de winkel.",
+ "say.which": "Welk avontuur? Ik heb {list}.",
+ "say.list": "Ik heb deze avonturen: {list}.",
+ "say.welcome_back": "Welkom terug bij {title}. Zeg opnieuw beginnen om opnieuw te starten.",
+ "say.bye": "Je spel is bewaard. Zeg ga verder met {title} om door te spelen.",
+ "say.won": "Het is je gelukt, in {moves} zetten. Goed gedaan!"
 }

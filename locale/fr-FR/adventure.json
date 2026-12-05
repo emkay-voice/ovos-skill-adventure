@@ -1,48 +1,46 @@
 {
- "verbs": {
-  "look": [
-   "regarde",
-   "examine",
-   "inspecte",
-   "qu'est-ce que",
-   "lis"
-  ],
-  "take": [
-   "prends",
-   "ramasse",
-   "attrape"
-  ],
-  "go": [
-   "va",
-   "va à",
-   "va vers",
-   "nage",
-   "nage vers",
-   "grimpe"
-  ],
-  "use": [
-   "utilise",
-   "ouvre avec",
-   "pose",
-   "accroche",
-   "mets"
-  ],
-  "inventory": [
-   "qu'est-ce que j'ai",
-   "qu'est-ce que je porte",
-   "mes affaires",
-   "inventaire"
-  ],
-  "hint": [
-   "aide",
-   "un indice",
-   "je suis bloqué"
-  ],
-  "where": [
-   "où suis-je",
-   "regarde autour"
-  ]
- },
+ "verbs.look": [
+  "regarde",
+  "examine",
+  "inspecte",
+  "qu'est-ce que",
+  "lis"
+ ],
+ "verbs.take": [
+  "prends",
+  "ramasse",
+  "attrape"
+ ],
+ "verbs.go": [
+  "va",
+  "va à",
+  "va vers",
+  "nage",
+  "nage vers",
+  "grimpe"
+ ],
+ "verbs.use": [
+  "utilise",
+  "ouvre avec",
+  "pose",
+  "accroche",
+  "mets"
+ ],
+ "verbs.inventory": [
+  "qu'est-ce que j'ai",
+  "qu'est-ce que je porte",
+  "mes affaires",
+  "inventaire"
+ ],
+ "verbs.hint": [
+  "aide",
+  "un indice",
+  "je suis bloqué"
+ ],
+ "verbs.where": [
+  "où suis-je",
+  "regarde autour"
+ ],
  "quit": [
   "arrête de jouer",
   "quitte le jeu",
@@ -54,31 +52,29 @@
   "depuis le début",
   "nouvelle partie"
  ],
- "say": {
-  "unknown": [
-   "Je ne sais pas faire ça ici. Dites aide si vous êtes bloqué."
-  ],
-  "nothing_special": "Vous ne voyez rien de spécial.",
-  "not_here": "Vous ne voyez pas ça ici.",
-  "have_it": "Vous avez déjà {name}.",
-  "cant_take": "Vous ne pouvez pas prendre ça.",
-  "taken": [
-   "Vous prenez {name}."
-  ],
-  "cant_go": "Vous ne pouvez pas aller par là.",
-  "locked": "C'est fermé à clé.",
-  "too_dark": "Il fait noir comme dans un four par là. Il vous faut de la lumière.",
-  "use_what": "Utiliser quoi ?",
-  "nothing_happens": "Rien ne se passe.",
-  "carrying": "Vous avez {list}.",
-  "carrying_nothing": "Vous ne portez rien.",
-  "no_hint": "Vous vous débrouillez bien – continuez d'explorer !",
-  "and": "et",
-  "no_adventures": "Je n'ai pas encore d'aventures. Cherchez-en une dans la boutique.",
-  "which": "Quelle aventure ? J'ai {list}.",
-  "list": "J'ai ces aventures : {list}.",
-  "welcome_back": "Bon retour dans {title}. Dites recommence pour reprendre du début.",
-  "bye": "Votre partie est enregistrée. Dites continue {title} pour reprendre.",
-  "won": "Vous avez réussi, en {moves} coups. Bravo !"
- }
+ "say.unknown": [
+  "Je ne sais pas faire ça ici. Dites aide si vous êtes bloqué."
+ ],
+ "say.nothing_special": "Vous ne voyez rien de spécial.",
+ "say.not_here": "Vous ne voyez pas ça ici.",
+ "say.have_it": "Vous avez déjà {name}.",
+ "say.cant_take": "Vous ne pouvez pas prendre ça.",
+ "say.taken": [
+  "Vous prenez {name}."
+ ],
+ "say.cant_go": "Vous ne pouvez pas aller par là.",
+ "say.locked": "C'est fermé à clé.",
+ "say.too_dark": "Il fait noir comme dans un four par là. Il vous faut de la lumière.",
+ "say.use_what": "Utiliser quoi ?",
+ "say.nothing_happens": "Rien ne se passe.",
+ "say.carrying": "Vous avez {list}.",
+ "say.carrying_nothing": "Vous ne portez rien.",
+ "say.no_hint": "Vous vous débrouillez bien – continuez d'explorer !",
+ "say.and": "et",
+ "say.no_adventures": "Je n'ai pas encore d'aventures. Cherchez-en une dans la boutique.",
+ "say.which": "Quelle aventure ? J'ai {list}.",
+ "say.list": "J'ai ces aventures : {list}.",
+ "say.welcome_back": "Bon retour dans {title}. Dites recommence pour reprendre du début.",
+ "say.bye": "Votre partie est enregistrée. Dites continue {title} pour reprendre.",
+ "say.won": "Vous avez réussi, en {moves} coups. Bravo !"
 }

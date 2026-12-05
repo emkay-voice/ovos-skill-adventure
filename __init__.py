@@ -34,7 +34,7 @@ from ovos_utils.process_utils import RuntimeRequirements
 from ovos_workshop.decorators import intent_handler
 from ovos_workshop.skills import OVOSSkill
 
-from .engine import Engine, normalize
+from .engine import Engine, nest, normalize
 from .library import Library
 from .picture import compose, data_url
 
@@ -77,7 +77,7 @@ class AdventureSkill(OVOSSkill):
         return self.settings.get(key, DEFAULTS[key])
 
     def _words(self):
-        return self.resources.load_json_file("adventure.json")
+        return nest(self.resources.load_json_file("adventure.json"))
 
     def _say(self, key, **values):
         text = self._words()["say"][key]

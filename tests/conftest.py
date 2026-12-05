@@ -76,7 +76,8 @@ PICTURES = {"hall": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 50
 
 @pytest.fixture
 def words():
-    w = load(ROOT / "locale" / "en-US" / "adventure.json")
+    from ovos_skill_adventure.engine import nest
+    w = nest(load(ROOT / "locale" / "en-US" / "adventure.json"))
     w["say"] = {k: (v[0] if isinstance(v, list) else v) for k, v in w["say"].items()}
     return w
 

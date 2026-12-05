@@ -1,47 +1,45 @@
 {
- "verbs": {
-  "look": [
-   "se",
-   "se på",
-   "kikk på",
-   "undersøk",
-   "hva er",
-   "les"
-  ],
-  "take": [
-   "ta",
-   "plukk opp",
-   "hent"
-  ],
-  "go": [
-   "gå",
-   "gå til",
-   "svøm",
-   "svøm til",
-   "klatre"
-  ],
-  "use": [
-   "bruk",
-   "lås opp med",
-   "legg",
-   "heng",
-   "sett"
-  ],
-  "inventory": [
-   "hva har jeg",
-   "hva bærer jeg",
-   "tingene mine"
-  ],
-  "hint": [
-   "hjelp",
-   "et hint",
-   "jeg sitter fast"
-  ],
-  "where": [
-   "hvor er jeg",
-   "se deg rundt"
-  ]
- },
+ "verbs.look": [
+  "se",
+  "se på",
+  "kikk på",
+  "undersøk",
+  "hva er",
+  "les"
+ ],
+ "verbs.take": [
+  "ta",
+  "plukk opp",
+  "hent"
+ ],
+ "verbs.go": [
+  "gå",
+  "gå til",
+  "svøm",
+  "svøm til",
+  "klatre"
+ ],
+ "verbs.use": [
+  "bruk",
+  "lås opp med",
+  "legg",
+  "heng",
+  "sett"
+ ],
+ "verbs.inventory": [
+  "hva har jeg",
+  "hva bærer jeg",
+  "tingene mine"
+ ],
+ "verbs.hint": [
+  "hjelp",
+  "et hint",
+  "jeg sitter fast"
+ ],
+ "verbs.where": [
+  "hvor er jeg",
+  "se deg rundt"
+ ],
  "quit": [
   "slutt å spille",
   "avslutt spillet",
@@ -53,31 +51,29 @@
   "fra begynnelsen",
   "nytt spill"
  ],
- "say": {
-  "unknown": [
-   "Det vet jeg ikke hvordan man gjør her. Si hjelp hvis du sitter fast."
-  ],
-  "nothing_special": "Du ser ikke noe spesielt.",
-  "not_here": "Det ser du ikke her.",
-  "have_it": "Du har allerede {name}.",
-  "cant_take": "Det kan du ikke ta.",
-  "taken": [
-   "Du tar {name}."
-  ],
-  "cant_go": "Du kan ikke gå den veien.",
-  "locked": "Den er låst.",
-  "too_dark": "Det er bekmørkt den veien. Du trenger noe lys.",
-  "use_what": "Bruk hva?",
-  "nothing_happens": "Ingenting skjer.",
-  "carrying": "Du har {list}.",
-  "carrying_nothing": "Du har ingenting med deg.",
-  "no_hint": "Det går fint – fortsett å utforske!",
-  "and": "og",
-  "no_adventures": "Jeg har ingen eventyr ennå. Se etter et i butikken.",
-  "which": "Hvilket eventyr? Jeg har {list}.",
-  "list": "Jeg har disse eventyrene: {list}.",
-  "welcome_back": "Velkommen tilbake til {title}. Si begynn på nytt for å starte igjen.",
-  "bye": "Spillet ditt er lagret. Si fortsett {title} for å spille videre.",
-  "won": "Du klarte det på {moves} trekk. Bra jobba!"
- }
+ "say.unknown": [
+  "Det vet jeg ikke hvordan man gjør her. Si hjelp hvis du sitter fast."
+ ],
+ "say.nothing_special": "Du ser ikke noe spesielt.",
+ "say.not_here": "Det ser du ikke her.",
+ "say.have_it": "Du har allerede {name}.",
+ "say.cant_take": "Det kan du ikke ta.",
+ "say.taken": [
+  "Du tar {name}."
+ ],
+ "say.cant_go": "Du kan ikke gå den veien.",
+ "say.locked": "Den er låst.",
+ "say.too_dark": "Det er bekmørkt den veien. Du trenger noe lys.",
+ "say.use_what": "Bruk hva?",
+ "say.nothing_happens": "Ingenting skjer.",
+ "say.carrying": "Du har {list}.",
+ "say.carrying_nothing": "Du har ingenting med deg.",
+ "say.no_hint": "Det går fint – fortsett å utforske!",
+ "say.and": "og",
+ "say.no_adventures": "Jeg har ingen eventyr ennå. Se etter et i butikken.",
+ "say.which": "Hvilket eventyr? Jeg har {list}.",
+ "say.list": "Jeg har disse eventyrene: {list}.",
+ "say.welcome_back": "Velkommen tilbake til {title}. Si begynn på nytt for å starte igjen.",
+ "say.bye": "Spillet ditt er lagret. Si fortsett {title} for å spille videre.",
+ "say.won": "Du klarte det på {moves} trekk. Bra jobba!"
 }

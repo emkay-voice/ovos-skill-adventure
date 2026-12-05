@@ -44,13 +44,34 @@ def _list(value):
     return [value] if isinstance(value, str) else list(value)
 
 
+# what the first part of a flat key is gathered under: room.cabin.name -> texts["rooms"]["cabin"]["name"]
+_GROUPS = {"room": "rooms", "item": "items", "exit": "exits", "flag": "flags"}
+
+
+def nest(flat):
+    """Texts as the files keep them - flat keys, which OVOS Localize can translate
+    ("room.cabin.description", "exit.cabin.corridor.names", "say.key_seen", "verbs.look") -
+    as the engine uses them: {"rooms": {"cabin": {"description": ...}}, "say": {...}, "verbs": {...}}."""
+    out = {}
+    for key, value in flat.items():
+        kind, _, rest = key.partition(".")
+        if not rest:
+            out[key] = value
+        elif kind in ("room", "item", "exit"):
+            ident, _, field = rest.rpartition(".")
+            out.setdefault(_GROUPS[kind], {}).setdefault(ident, {})[field] = value
+        else:
+            out.setdefault(_GROUPS.get(kind, kind), {})[rest] = value
+    return out
+
+
 class Adventure:
     """One adventure: its rules (language-neutral) and its texts in one language."""
 
     def __init__(self, adventure_id, data, texts, pictures=None):
         self.id = adventure_id
         self.data = data
-        self.texts = texts
+        self.texts = nest(texts)
         self.pictures = pictures or {}          # name -> SVG text
         self.rooms = data["rooms"]
         self.items = data.get("items", {})
@@ -96,7 +117,7 @@ class Engine:
     def __init__(self, adventure, game, words):
         self.a = adventure
         self.g = game
-        self.w = words
+        self.w = nest(words)
         self.voice = None        # who spoke the last answer: a voice of the adventure's, or the narrator (None)
 
     def _say(self, key, **values):

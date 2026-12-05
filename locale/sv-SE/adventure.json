@@ -1,48 +1,46 @@
 {
- "verbs": {
-  "look": [
-   "titta",
-   "titta på",
-   "se på",
-   "undersök",
-   "vad är",
-   "läs"
-  ],
-  "take": [
-   "ta",
-   "plocka upp",
-   "hämta"
-  ],
-  "go": [
-   "gå",
-   "gå till",
-   "simma",
-   "simma till",
-   "klättra"
-  ],
-  "use": [
-   "använd",
-   "lås upp med",
-   "lägg",
-   "häng",
-   "sätt"
-  ],
-  "inventory": [
-   "vad har jag",
-   "vad bär jag på",
-   "mina saker"
-  ],
-  "hint": [
-   "hjälp",
-   "ett tips",
-   "jag sitter fast"
-  ],
-  "where": [
-   "var är jag",
-   "titta dig omkring",
-   "se dig omkring"
-  ]
- },
+ "verbs.look": [
+  "titta",
+  "titta på",
+  "se på",
+  "undersök",
+  "vad är",
+  "läs"
+ ],
+ "verbs.take": [
+  "ta",
+  "plocka upp",
+  "hämta"
+ ],
+ "verbs.go": [
+  "gå",
+  "gå till",
+  "simma",
+  "simma till",
+  "klättra"
+ ],
+ "verbs.use": [
+  "använd",
+  "lås upp med",
+  "lägg",
+  "häng",
+  "sätt"
+ ],
+ "verbs.inventory": [
+  "vad har jag",
+  "vad bär jag på",
+  "mina saker"
+ ],
+ "verbs.hint": [
+  "hjälp",
+  "ett tips",
+  "jag sitter fast"
+ ],
+ "verbs.where": [
+  "var är jag",
+  "titta dig omkring",
+  "se dig omkring"
+ ],
  "quit": [
   "sluta spela",
   "avsluta spelet",
@@ -54,31 +52,29 @@
   "från början",
   "nytt spel"
  ],
- "say": {
-  "unknown": [
-   "Det vet jag inte hur man gör här. Säg hjälp om du sitter fast."
-  ],
-  "nothing_special": "Du ser inget särskilt.",
-  "not_here": "Det ser du inte här.",
-  "have_it": "Du har redan {name}.",
-  "cant_take": "Det kan du inte ta.",
-  "taken": [
-   "Du tar {name}."
-  ],
-  "cant_go": "Du kan inte gå åt det hållet.",
-  "locked": "Det är låst.",
-  "too_dark": "Det är kolsvart åt det hållet. Du behöver något ljus.",
-  "use_what": "Använd vad?",
-  "nothing_happens": "Ingenting händer.",
-  "carrying": "Du har {list}.",
-  "carrying_nothing": "Du har inget med dig.",
-  "no_hint": "Det går bra – fortsätt utforska!",
-  "and": "och",
-  "no_adventures": "Jag har inga äventyr än. Leta efter ett i butiken.",
-  "which": "Vilket äventyr? Jag har {list}.",
-  "list": "Jag har de här äventyren: {list}.",
-  "welcome_back": "Välkommen tillbaka till {title}. Säg börja om för att starta igen.",
-  "bye": "Ditt spel är sparat. Säg fortsätt {title} för att spela vidare.",
-  "won": "Du klarade det på {moves} drag. Bra gjort!"
- }
+ "say.unknown": [
+  "Det vet jag inte hur man gör här. Säg hjälp om du sitter fast."
+ ],
+ "say.nothing_special": "Du ser inget särskilt.",
+ "say.not_here": "Det ser du inte här.",
+ "say.have_it": "Du har redan {name}.",
+ "say.cant_take": "Det kan du inte ta.",
+ "say.taken": [
+  "Du tar {name}."
+ ],
+ "say.cant_go": "Du kan inte gå åt det hållet.",
+ "say.locked": "Det är låst.",
+ "say.too_dark": "Det är kolsvart åt det hållet. Du behöver något ljus.",
+ "say.use_what": "Använd vad?",
+ "say.nothing_happens": "Ingenting händer.",
+ "say.carrying": "Du har {list}.",
+ "say.carrying_nothing": "Du har inget med dig.",
+ "say.no_hint": "Det går bra – fortsätt utforska!",
+ "say.and": "och",
+ "say.no_adventures": "Jag har inga äventyr än. Leta efter ett i butiken.",
+ "say.which": "Vilket äventyr? Jag har {list}.",
+ "say.list": "Jag har de här äventyren: {list}.",
+ "say.welcome_back": "Välkommen tillbaka till {title}. Säg börja om för att starta igen.",
+ "say.bye": "Ditt spel är sparat. Säg fortsätt {title} för att spela vidare.",
+ "say.won": "Du klarade det på {moves} drag. Bra gjort!"
 }

@@ -1,48 +1,46 @@
 {
- "verbs": {
-  "look": [
-   "mira",
-   "examina",
-   "inspecciona",
-   "que é",
-   "le"
-  ],
-  "take": [
-   "colle",
-   "toma",
-   "recolle"
-  ],
-  "go": [
-   "vai",
-   "vai a",
-   "nada",
-   "nada ata",
-   "sube",
-   "baixa"
-  ],
-  "use": [
-   "usa",
-   "abre con",
-   "pon",
-   "colga",
-   "deixa"
-  ],
-  "inventory": [
-   "que teño",
-   "que levo",
-   "as miñas cousas",
-   "inventario"
-  ],
-  "hint": [
-   "axuda",
-   "unha pista",
-   "estou atascado"
-  ],
-  "where": [
-   "onde estou",
-   "mira arredor"
-  ]
- },
+ "verbs.look": [
+  "mira",
+  "examina",
+  "inspecciona",
+  "que é",
+  "le"
+ ],
+ "verbs.take": [
+  "colle",
+  "toma",
+  "recolle"
+ ],
+ "verbs.go": [
+  "vai",
+  "vai a",
+  "nada",
+  "nada ata",
+  "sube",
+  "baixa"
+ ],
+ "verbs.use": [
+  "usa",
+  "abre con",
+  "pon",
+  "colga",
+  "deixa"
+ ],
+ "verbs.inventory": [
+  "que teño",
+  "que levo",
+  "as miñas cousas",
+  "inventario"
+ ],
+ "verbs.hint": [
+  "axuda",
+  "unha pista",
+  "estou atascado"
+ ],
+ "verbs.where": [
+  "onde estou",
+  "mira arredor"
+ ],
  "quit": [
   "deixa de xogar",
   "saír do xogo",
@@ -54,31 +52,29 @@
   "desde o principio",
   "partida nova"
  ],
- "say": {
-  "unknown": [
-   "Non sei facer iso aquí. Di axuda se estás atascado."
-  ],
-  "nothing_special": "Non ves nada especial.",
-  "not_here": "Non ves iso aquí.",
-  "have_it": "Xa tes {name}.",
-  "cant_take": "Non podes coller iso.",
-  "taken": [
-   "Colles {name}."
-  ],
-  "cant_go": "Non podes ir por aí.",
-  "locked": "Está pechado con chave.",
-  "too_dark": "Por aí está escuro coma a boca do lobo. Necesitas luz.",
-  "use_what": "Usar que?",
-  "nothing_happens": "Non pasa nada.",
-  "carrying": "Levas {list}.",
-  "carrying_nothing": "Non levas nada.",
-  "no_hint": "Faino ben: segue explorando!",
-  "and": "e",
-  "no_adventures": "Aínda non teño aventuras. Busca unha na tenda.",
-  "which": "Que aventura? Teño {list}.",
-  "list": "Teño estas aventuras: {list}.",
-  "welcome_back": "Benvido de novo a {title}. Di comeza de novo para empezar outra vez.",
-  "bye": "A túa partida está gardada. Di continúa {title} para seguir.",
-  "won": "Conseguíchelo en {moves} movementos. Moi ben!"
- }
+ "say.unknown": [
+  "Non sei facer iso aquí. Di axuda se estás atascado."
+ ],
+ "say.nothing_special": "Non ves nada especial.",
+ "say.not_here": "Non ves iso aquí.",
+ "say.have_it": "Xa tes {name}.",
+ "say.cant_take": "Non podes coller iso.",
+ "say.taken": [
+  "Colles {name}."
+ ],
+ "say.cant_go": "Non podes ir por aí.",
+ "say.locked": "Está pechado con chave.",
+ "say.too_dark": "Por aí está escuro coma a boca do lobo. Necesitas luz.",
+ "say.use_what": "Usar que?",
+ "say.nothing_happens": "Non pasa nada.",
+ "say.carrying": "Levas {list}.",
+ "say.carrying_nothing": "Non levas nada.",
+ "say.no_hint": "Faino ben: segue explorando!",
+ "say.and": "e",
+ "say.no_adventures": "Aínda non teño aventuras. Busca unha na tenda.",
+ "say.which": "Que aventura? Teño {list}.",
+ "say.list": "Teño estas aventuras: {list}.",
+ "say.welcome_back": "Benvido de novo a {title}. Di comeza de novo para empezar outra vez.",
+ "say.bye": "A túa partida está gardada. Di continúa {title} para seguir.",
+ "say.won": "Conseguíchelo en {moves} movementos. Moi ben!"
 }

@@ -127,8 +127,9 @@ down its list, and a new problem starts from its first, small hint again.
 
 ## locale/&lt;lang&gt;/adventure.json
 
-Every word the player hears, in that language. Only the names in it are understood, so give each thing
-the ways people say it.
+Every word the player hears, in that language – as flat keys, each a text or a list of texts, so
+[OVOS Localize](https://github.com/OpenVoiceOS/ovos-localize) can translate it like any other locale
+file. Only the names in it are understood, so give each thing the ways people say it.
 
 ```json
 {
@@ -137,21 +138,28 @@ the ways people say it.
  "about": "Trapped in a wreck at the bottom of the sea – find a way out.",
  "intro": ["...", "...", "You are trapped."],
  "win": ["The hatch swings open ...", "..."],
- "rooms": {"cabin": {"name": "the cabin", "names": ["cabin"], "description": "You are in a small cabin. ..."}},
- "items": {"torch": {"name": "the torch", "names": ["torch", "flashlight", "the lamp"],
-                     "here": "Your torch lies on the floor ...", "description": "Your trusty torch. ..."}},
- "exits": {"cabin.corridor": {"names": ["the bulkhead", "out"], "here": "A bulkhead leads out into darkness."}},
- "flags": {"cabin:air_pocket": "A pocket of air has formed around the hatch."},
- "say": {"key_seen": "Looking closer, you find a small key ...", "hint_torch_1": "It's dark out there. ..."}
+ "room.cabin.name": "the cabin",
+ "room.cabin.names": ["cabin"],
+ "room.cabin.description": "You are in a small cabin. ...",
+ "item.torch.name": "the torch",
+ "item.torch.names": ["torch", "flashlight", "the lamp"],
+ "item.torch.here": "Your torch lies on the floor ...",
+ "item.torch.description": "Your trusty torch. ...",
+ "exit.cabin.corridor.names": ["the bulkhead", "out"],
+ "exit.cabin.corridor.here": "A bulkhead leads out into darkness.",
+ "flag.cabin:air_pocket": "A pocket of air has formed around the hatch.",
+ "say.key_seen": "Looking closer, you find a small key ...",
+ "say.hint_torch_1": "It's dark out there. ..."
 }
 ```
 
-- `names`: also the room's names – *go to the galley* works from wherever the galley is an exit.
-- `here`: said when the room is described and the thing or exit is there.
-- `flags`: `"<room>:<flag>"` – added to the room's description when the flag is set.
-- `say`: every text key the rules, exits and hints use. A list gives one at random.
+- `room.<room>.names`: also the room's names – *go to the galley* works from wherever the galley is an exit.
+- `….here`: said when the room is described and the thing or exit is there.
+- `flag.<room>:<flag>`: added to the room's description when the flag is set.
+- `say.<key>`: every text key the rules, exits and hints use. A list gives one at random.
 
-The verbs (*take*, *look at*, *use … on …*) are the engine's – an adventure doesn't need its own.
+The verbs (*take*, *look at*, *use … on …*) are the engine's – an adventure doesn't need its own. They are
+in the engine's own `locale/<lang>/adventure.json`, flat too (`verbs.take`, `say.unknown`).
 
 Check that the adventure can be won in each language: the sunken ship's `tests/walkthroughs.json` and
 `tests/test_adventure.py` do that for all 14.
@@ -173,7 +181,7 @@ A skill (one made in Emkay Blocks, say) sends the same as data:
 self.bus.emit(Message("ovos.adventure.register", {
     "id": "my-adventure",
     "adventure": {...},                        # adventure.json
-    "texts": {"en-US": {...}, "da-DK": {...}},  # locale/<lang>/adventure.json
+    "texts": {"en-US": {...}, "da-DK": {...}},  # locale/<lang>/adventure.json, flat keys
     "pictures": {"cabin": "<svg ...>"}}))
 ```
 

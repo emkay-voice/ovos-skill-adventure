@@ -12,8 +12,10 @@ def _fields(text):
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_every_language_has_every_word(lang):
-    english = load(ROOT / "locale" / "en-US" / "adventure.json")
-    words = load(ROOT / "locale" / lang / "adventure.json")
+    from ovos_skill_adventure.engine import nest
+    flat = load(ROOT / "locale" / lang / "adventure.json")
+    assert not any(isinstance(v, dict) for v in flat.values())      # flat, as OVOS Localize reads it
+    english, words = nest(load(ROOT / "locale" / "en-US" / "adventure.json")), nest(flat)
     assert set(words["verbs"]) == set(english["verbs"]) and all(words["verbs"].values())
     assert words["quit"] and words["restart"]
     assert set(words["say"]) == set(english["say"])

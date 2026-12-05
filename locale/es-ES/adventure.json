@@ -1,49 +1,47 @@
 {
- "verbs": {
-  "look": [
-   "mira",
-   "examina",
-   "inspecciona",
-   "qué es",
-   "lee"
-  ],
-  "take": [
-   "coge",
-   "toma",
-   "recoge",
-   "agarra"
-  ],
-  "go": [
-   "ve",
-   "ve a",
-   "nada",
-   "nada hasta",
-   "sube",
-   "baja"
-  ],
-  "use": [
-   "usa",
-   "abre con",
-   "pon",
-   "cuelga",
-   "deja"
-  ],
-  "inventory": [
-   "qué tengo",
-   "qué llevo",
-   "mis cosas",
-   "inventario"
-  ],
-  "hint": [
-   "ayuda",
-   "una pista",
-   "estoy atascado"
-  ],
-  "where": [
-   "dónde estoy",
-   "mira alrededor"
-  ]
- },
+ "verbs.look": [
+  "mira",
+  "examina",
+  "inspecciona",
+  "qué es",
+  "lee"
+ ],
+ "verbs.take": [
+  "coge",
+  "toma",
+  "recoge",
+  "agarra"
+ ],
+ "verbs.go": [
+  "ve",
+  "ve a",
+  "nada",
+  "nada hasta",
+  "sube",
+  "baja"
+ ],
+ "verbs.use": [
+  "usa",
+  "abre con",
+  "pon",
+  "cuelga",
+  "deja"
+ ],
+ "verbs.inventory": [
+  "qué tengo",
+  "qué llevo",
+  "mis cosas",
+  "inventario"
+ ],
+ "verbs.hint": [
+  "ayuda",
+  "una pista",
+  "estoy atascado"
+ ],
+ "verbs.where": [
+  "dónde estoy",
+  "mira alrededor"
+ ],
  "quit": [
   "deja de jugar",
   "salir del juego",
@@ -55,31 +53,29 @@
   "desde el principio",
   "nueva partida"
  ],
- "say": {
-  "unknown": [
-   "No sé hacer eso aquí. Di ayuda si estás atascado."
-  ],
-  "nothing_special": "No ves nada especial.",
-  "not_here": "No ves eso aquí.",
-  "have_it": "Ya tienes {name}.",
-  "cant_take": "No puedes coger eso.",
-  "taken": [
-   "Coges {name}."
-  ],
-  "cant_go": "No puedes ir por ahí.",
-  "locked": "Está cerrado con llave.",
-  "too_dark": "Está oscuro como boca de lobo. Necesitas luz.",
-  "use_what": "¿Usar qué?",
-  "nothing_happens": "No pasa nada.",
-  "carrying": "Llevas {list}.",
-  "carrying_nothing": "No llevas nada.",
-  "no_hint": "Lo estás haciendo bien: ¡sigue explorando!",
-  "and": "y",
-  "no_adventures": "Aún no tengo aventuras. Busca una en la tienda.",
-  "which": "¿Qué aventura? Tengo {list}.",
-  "list": "Tengo estas aventuras: {list}.",
-  "welcome_back": "Bienvenido de nuevo a {title}. Di empieza de nuevo para volver a empezar.",
-  "bye": "Tu partida está guardada. Di continúa {title} para seguir.",
-  "won": "Lo conseguiste en {moves} movimientos. ¡Bien hecho!"
- }
+ "say.unknown": [
+  "No sé hacer eso aquí. Di ayuda si estás atascado."
+ ],
+ "say.nothing_special": "No ves nada especial.",
+ "say.not_here": "No ves eso aquí.",
+ "say.have_it": "Ya tienes {name}.",
+ "say.cant_take": "No puedes coger eso.",
+ "say.taken": [
+  "Coges {name}."
+ ],
+ "say.cant_go": "No puedes ir por ahí.",
+ "say.locked": "Está cerrado con llave.",
+ "say.too_dark": "Está oscuro como boca de lobo. Necesitas luz.",
+ "say.use_what": "¿Usar qué?",
+ "say.nothing_happens": "No pasa nada.",
+ "say.carrying": "Llevas {list}.",
+ "say.carrying_nothing": "No llevas nada.",
+ "say.no_hint": "Lo estás haciendo bien: ¡sigue explorando!",
+ "say.and": "y",
+ "say.no_adventures": "Aún no tengo aventuras. Busca una en la tienda.",
+ "say.which": "¿Qué aventura? Tengo {list}.",
+ "say.list": "Tengo estas aventuras: {list}.",
+ "say.welcome_back": "Bienvenido de nuevo a {title}. Di empieza de nuevo para volver a empezar.",
+ "say.bye": "Tu partida está guardada. Di continúa {title} para seguir.",
+ "say.won": "Lo conseguiste en {moves} movimientos. ¡Bien hecho!"
 }

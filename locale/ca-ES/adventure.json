@@ -1,49 +1,47 @@
 {
- "verbs": {
-  "look": [
-   "mira",
-   "examina",
-   "inspecciona",
-   "què és",
-   "llegeix"
-  ],
-  "take": [
-   "agafa",
-   "pren",
-   "recull"
-  ],
-  "go": [
-   "ves",
-   "ves a",
-   "neda",
-   "neda fins a",
-   "puja",
-   "baixa"
-  ],
-  "use": [
-   "fes servir",
-   "utilitza",
-   "obre amb",
-   "posa",
-   "penja",
-   "deixa"
-  ],
-  "inventory": [
-   "què tinc",
-   "què porto",
-   "les meves coses",
-   "inventari"
-  ],
-  "hint": [
-   "ajuda",
-   "una pista",
-   "estic encallat"
-  ],
-  "where": [
-   "on soc",
-   "mira al voltant"
-  ]
- },
+ "verbs.look": [
+  "mira",
+  "examina",
+  "inspecciona",
+  "què és",
+  "llegeix"
+ ],
+ "verbs.take": [
+  "agafa",
+  "pren",
+  "recull"
+ ],
+ "verbs.go": [
+  "ves",
+  "ves a",
+  "neda",
+  "neda fins a",
+  "puja",
+  "baixa"
+ ],
+ "verbs.use": [
+  "fes servir",
+  "utilitza",
+  "obre amb",
+  "posa",
+  "penja",
+  "deixa"
+ ],
+ "verbs.inventory": [
+  "què tinc",
+  "què porto",
+  "les meves coses",
+  "inventari"
+ ],
+ "verbs.hint": [
+  "ajuda",
+  "una pista",
+  "estic encallat"
+ ],
+ "verbs.where": [
+  "on soc",
+  "mira al voltant"
+ ],
  "quit": [
   "deixa de jugar",
   "surt del joc",
@@ -55,31 +53,29 @@
   "des del principi",
   "partida nova"
  ],
- "say": {
-  "unknown": [
-   "No sé fer això aquí. Digues ajuda si estàs encallat."
-  ],
-  "nothing_special": "No veus res d'especial.",
-  "not_here": "No ho veus aquí.",
-  "have_it": "Ja tens {name}.",
-  "cant_take": "No ho pots agafar.",
-  "taken": [
-   "Agafes {name}."
-  ],
-  "cant_go": "No hi pots anar.",
-  "locked": "Està tancat amb clau.",
-  "too_dark": "Allà és fosc com la gola d'un llop. Necessites llum.",
-  "use_what": "Fer servir què?",
-  "nothing_happens": "No passa res.",
-  "carrying": "Portes {list}.",
-  "carrying_nothing": "No portes res.",
-  "no_hint": "Ho fas bé: continua explorant!",
-  "and": "i",
-  "no_adventures": "Encara no tinc aventures. Busca'n una a la botiga.",
-  "which": "Quina aventura? Tinc {list}.",
-  "list": "Tinc aquestes aventures: {list}.",
-  "welcome_back": "Benvingut de nou a {title}. Digues torna a començar per començar de nou.",
-  "bye": "La partida està desada. Digues continua {title} per seguir.",
-  "won": "Ho has aconseguit en {moves} moviments. Molt bé!"
- }
+ "say.unknown": [
+  "No sé fer això aquí. Digues ajuda si estàs encallat."
+ ],
+ "say.nothing_special": "No veus res d'especial.",
+ "say.not_here": "No ho veus aquí.",
+ "say.have_it": "Ja tens {name}.",
+ "say.cant_take": "No ho pots agafar.",
+ "say.taken": [
+  "Agafes {name}."
+ ],
+ "say.cant_go": "No hi pots anar.",
+ "say.locked": "Està tancat amb clau.",
+ "say.too_dark": "Allà és fosc com la gola d'un llop. Necessites llum.",
+ "say.use_what": "Fer servir què?",
+ "say.nothing_happens": "No passa res.",
+ "say.carrying": "Portes {list}.",
+ "say.carrying_nothing": "No portes res.",
+ "say.no_hint": "Ho fas bé: continua explorant!",
+ "say.and": "i",
+ "say.no_adventures": "Encara no tinc aventures. Busca'n una a la botiga.",
+ "say.which": "Quina aventura? Tinc {list}.",
+ "say.list": "Tinc aquestes aventures: {list}.",
+ "say.welcome_back": "Benvingut de nou a {title}. Digues torna a començar per començar de nou.",
+ "say.bye": "La partida està desada. Digues continua {title} per seguir.",
+ "say.won": "Ho has aconseguit en {moves} moviments. Molt bé!"
 }

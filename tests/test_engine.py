@@ -124,3 +124,12 @@ def test_dark_while_and_locked_by_more(mini, words):
     e.handle("take the lamp")
     e.handle("go out")
     assert g["won"]
+
+
+def test_nest_flat_texts():
+    from ovos_skill_adventure.engine import nest
+    flat = {"title": "T", "room.hall.name": "the hall", "exit.hall.garden.names": ["out"], "item.lamp.here": "A lamp.",
+            "flag.hall:lit": "It is light.", "say.hint": "Look.", "verbs.look": ["look"]}
+    assert nest(flat) == {"title": "T", "rooms": {"hall": {"name": "the hall"}}, "exits": {"hall.garden": {"names": ["out"]}},
+                          "items": {"lamp": {"here": "A lamp."}}, "flags": {"hall:lit": "It is light."},
+                          "say": {"hint": "Look."}, "verbs": {"look": ["look"]}}
