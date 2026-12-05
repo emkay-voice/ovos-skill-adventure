@@ -1,0 +1,91 @@
+{
+ "verbs": {
+  "look": [
+   "olhe",
+   "olha",
+   "olhar",
+   "examine",
+   "examina",
+   "o que é"
+  ],
+  "take": [
+   "pegue",
+   "pega",
+   "apanha",
+   "pegar"
+  ],
+  "go": [
+   "vá",
+   "vai",
+   "ir",
+   "vá para",
+   "vai para",
+   "nade",
+   "nada",
+   "suba",
+   "sobe",
+   "desça",
+   "desce"
+  ],
+  "use": [
+   "use",
+   "usa",
+   "usar",
+   "abra com",
+   "abre com"
+  ],
+  "inventory": [
+   "o que eu tenho",
+   "o que levo",
+   "as minhas coisas",
+   "inventário"
+  ],
+  "hint": [
+   "ajuda",
+   "uma pista",
+   "estou preso"
+  ],
+  "where": [
+   "onde estou",
+   "olha à volta"
+  ]
+ },
+ "quit": [
+  "parar de jogar",
+  "sair do jogo",
+  "quero parar",
+  "pausa"
+ ],
+ "restart": [
+  "começar de novo",
+  "do início",
+  "novo jogo"
+ ],
+ "say": {
+  "unknown": [
+   "Não sei fazer isso aqui. Diz ajuda se estiveres preso."
+  ],
+  "nothing_special": "Não vês nada de especial.",
+  "not_here": "Não vês isso aqui.",
+  "have_it": "Já tens {name}.",
+  "cant_take": "Não podes apanhar isso.",
+  "taken": [
+   "Apanhas {name}."
+  ],
+  "cant_go": "Não podes ir por aí.",
+  "locked": "Está trancado.",
+  "too_dark": "Está escuro como breu por ali. Precisas de luz.",
+  "use_what": "Usar o quê?",
+  "nothing_happens": "Nada acontece.",
+  "carrying": "Levas {list}.",
+  "carrying_nothing": "Não levas nada.",
+  "no_hint": "Estás a ir bem – continua a explorar!",
+  "and": "e",
+  "no_adventures": "Ainda não tenho aventuras. Procura uma na loja.",
+  "which": "Qual aventura? Tenho {list}.",
+  "list": "Tenho estas aventuras: {list}.",
+  "welcome_back": "Bem-vindo de volta a {title}. Diz começar de novo para recomeçar.",
+  "bye": "O teu jogo está guardado. Diz continuar {title} para seguir.",
+  "won": "Conseguiste em {moves} jogadas. Muito bem!"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Aventures",
+ "adventure.intro": "Aventures amb la veu: explora, agafa coses i resol enigmes, amb imatges i música de la banda. Digues «juguem a una aventura» i «ajuda» quan estiguis encallat.",
+ "adventure.adventures": "Aventures",
+ "adventure.meta": "{rooms} llocs",
+ "adventure.saved": "Partida desada",
+ "adventure.play": "Juga al dispositiu",
+ "adventure.started": "Comença al dispositiu.",
+ "adventure.reset": "Torna a començar",
+ "adventure.was_reset": "La partida desada ja no hi és.",
+ "adventure.stop": "Atura la partida",
+ "adventure.settings": "Configuració",
+ "adventure.pictures": "Mostra imatges",
+ "adventure.music": "Música de la banda",
+ "adventure.music_volume": "Volum de la música",
+ "adventure.music_hint": "La toca ovos-skill-jamband; sense ella, les aventures són silencioses."
+}

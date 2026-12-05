@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Avonturen",
+ "adventure.intro": "Spraakavonturen: verken, raap dingen op en los raadsels op met je stem, met plaatjes en muziek van de jamband. Zeg „laten we een avontuur spelen” – en „help” als je vastzit.",
+ "adventure.adventures": "Avonturen",
+ "adventure.meta": "{rooms} plekken",
+ "adventure.saved": "Bewaard spel",
+ "adventure.play": "Speel op het apparaat",
+ "adventure.started": "Het begint op het apparaat.",
+ "adventure.reset": "Opnieuw beginnen",
+ "adventure.was_reset": "Het bewaarde spel is weg.",
+ "adventure.stop": "Stop het spel",
+ "adventure.settings": "Instellingen",
+ "adventure.pictures": "Plaatjes tonen",
+ "adventure.music": "Muziek van de jamband",
+ "adventure.music_volume": "Muziekvolume",
+ "adventure.music_hint": "Gespeeld door ovos-skill-jamband; zonder is het stil."
+}

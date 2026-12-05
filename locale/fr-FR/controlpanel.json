@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Aventures",
+ "adventure.intro": "Des aventures à la voix : explorez, ramassez des objets et résolvez des énigmes, avec images et musique du groupe. Dites « jouons à une aventure » – et « aide » quand vous êtes bloqué.",
+ "adventure.adventures": "Aventures",
+ "adventure.meta": "{rooms} lieux",
+ "adventure.saved": "Partie enregistrée",
+ "adventure.play": "Jouer sur l'appareil",
+ "adventure.started": "Ça commence sur l'appareil.",
+ "adventure.reset": "Recommencer",
+ "adventure.was_reset": "La partie enregistrée a disparu.",
+ "adventure.stop": "Arrêter la partie",
+ "adventure.settings": "Réglages",
+ "adventure.pictures": "Afficher les images",
+ "adventure.music": "Musique du groupe",
+ "adventure.music_volume": "Volume de la musique",
+ "adventure.music_hint": "Jouée par ovos-skill-jamband ; sans lui, les aventures sont silencieuses."
+}

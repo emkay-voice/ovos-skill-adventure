@@ -1,0 +1,96 @@
+{
+ "verbs": {
+  "look": [
+   "kig",
+   "kig på",
+   "se på",
+   "se",
+   "undersøg",
+   "hvad er"
+  ],
+  "take": [
+   "tag",
+   "tage",
+   "saml op",
+   "samle op",
+   "hent",
+   "snup"
+  ],
+  "go": [
+   "gå",
+   "gå til",
+   "gå ind i",
+   "svøm",
+   "svøm til",
+   "kravl",
+   "klatre"
+  ],
+  "use": [
+   "brug",
+   "bruge",
+   "lås op med",
+   "sæt"
+  ],
+  "inventory": [
+   "hvad har jeg",
+   "hvad bærer jeg",
+   "hvad har jeg på mig",
+   "mine ting",
+   "inventar"
+  ],
+  "hint": [
+   "hjælp",
+   "et hint",
+   "giv mig et hint",
+   "jeg sidder fast"
+  ],
+  "where": [
+   "hvor er jeg",
+   "kig dig omkring",
+   "se dig omkring"
+  ]
+ },
+ "quit": [
+  "stop spillet",
+  "stop eventyret",
+  "afslut spillet",
+  "jeg vil stoppe",
+  "gem og stop",
+  "hold pause"
+ ],
+ "restart": [
+  "start forfra",
+  "forfra",
+  "fra begyndelsen",
+  "nyt spil"
+ ],
+ "say": {
+  "unknown": [
+   "Det ved jeg ikke, hvordan man gør her. Sig hjælp, hvis du sidder fast.",
+   "Hmm, prøv en anden måde. Sig hjælp for et hint."
+  ],
+  "nothing_special": "Du ser ikke noget særligt.",
+  "not_here": "Det kan du ikke se her.",
+  "have_it": "Du har allerede {name}.",
+  "cant_take": "Det kan du ikke tage.",
+  "taken": [
+   "Du tager {name}.",
+   "Taget: {name}."
+  ],
+  "cant_go": "Den vej kan du ikke gå.",
+  "locked": "Den er låst.",
+  "too_dark": "Det er bælgmørkt den vej. Du får brug for noget lys.",
+  "use_what": "Brug hvad?",
+  "nothing_happens": "Der sker ikke noget.",
+  "carrying": "Du har {list}.",
+  "carrying_nothing": "Du har ikke noget med dig.",
+  "no_hint": "Du klarer dig fint – bliv ved med at udforske!",
+  "and": "og",
+  "no_adventures": "Jeg har ingen eventyr endnu. Kig efter et i storen.",
+  "which": "Hvilket eventyr? Jeg har {list}.",
+  "list": "Jeg har disse eventyr: {list}.",
+  "welcome_back": "Velkommen tilbage til {title}. Sig start forfra for at begynde igen.",
+  "bye": "Dit spil er gemt. Sig fortsæt {title} for at spille videre.",
+  "won": "Du klarede det på {moves} træk. Godt gået!"
+ }
+}

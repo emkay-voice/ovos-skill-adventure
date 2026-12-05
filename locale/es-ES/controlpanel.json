@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Aventuras",
+ "adventure.intro": "Aventuras por voz: explora, recoge cosas y resuelve acertijos, con imágenes y música de la banda. Di «juguemos a una aventura» y «ayuda» cuando estés atascado.",
+ "adventure.adventures": "Aventuras",
+ "adventure.meta": "{rooms} lugares",
+ "adventure.saved": "Partida guardada",
+ "adventure.play": "Jugar en el dispositivo",
+ "adventure.started": "Empieza en el dispositivo.",
+ "adventure.reset": "Empezar de nuevo",
+ "adventure.was_reset": "La partida guardada se ha borrado.",
+ "adventure.stop": "Parar la partida",
+ "adventure.settings": "Ajustes",
+ "adventure.pictures": "Mostrar imágenes",
+ "adventure.music": "Música de la banda",
+ "adventure.music_volume": "Volumen de la música",
+ "adventure.music_hint": "La toca ovos-skill-jamband; sin ella, las aventuras son silenciosas."
+}

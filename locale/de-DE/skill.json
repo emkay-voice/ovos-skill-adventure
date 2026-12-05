@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-adventure.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-adventure",
+  "package_name": "ovos-skill-adventure",
+  "pip_spec": "ovos-skill-adventure",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Abenteuer",
+  "description": "Sprachabenteuer: erkunde, heb Dinge auf und löse Rätsel mit der Stimme, mit Bildern und Musik. Sag „lass uns ein Abenteuer spielen“.",
+  "examples": [
+    "lass uns ein Abenteuer spielen",
+    "spiel das versunkene Schiff",
+    "welche Abenteuer hast du?",
+    "schau",
+    "nimm die Taschenlampe",
+    "benutze den Schlüssel an der Tür",
+    "hilfe",
+    "hör auf zu spielen"
+  ],
+  "tags": [
+    "emkay",
+    "Spiel",
+    "Abenteuer",
+    "interaktive Fiktion",
+    "Kinder"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
+}

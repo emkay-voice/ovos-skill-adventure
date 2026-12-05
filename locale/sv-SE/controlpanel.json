@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Äventyr",
+ "adventure.intro": "Röständventyr: utforska, plocka upp saker och lös gåtor med rösten, med bilder och musik från jambandet. Säg »nu spelar vi ett äventyr« – och »hjälp« när du sitter fast.",
+ "adventure.adventures": "Äventyr",
+ "adventure.meta": "{rooms} platser",
+ "adventure.saved": "Sparat spel",
+ "adventure.play": "Spela på enheten",
+ "adventure.started": "Det startar på enheten.",
+ "adventure.reset": "Börja om",
+ "adventure.was_reset": "Det sparade spelet är borta.",
+ "adventure.stop": "Stoppa spelet",
+ "adventure.settings": "Inställningar",
+ "adventure.pictures": "Visa bilder",
+ "adventure.music": "Musik från jambandet",
+ "adventure.music_volume": "Musikens volym",
+ "adventure.music_hint": "Spelas av ovos-skill-jamband; utan den är äventyren tysta."
+}

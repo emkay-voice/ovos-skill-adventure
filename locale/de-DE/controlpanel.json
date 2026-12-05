@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Abenteuer",
+ "adventure.intro": "Sprachabenteuer: erkunde, heb Dinge auf und löse Rätsel mit der Stimme, mit Bildern und Musik der Jamband. Sag „lass uns ein Abenteuer spielen“ – und „hilfe“, wenn du nicht weiterkommst.",
+ "adventure.adventures": "Abenteuer",
+ "adventure.meta": "{rooms} Orte",
+ "adventure.saved": "Gespeichertes Spiel",
+ "adventure.play": "Auf dem Gerät spielen",
+ "adventure.started": "Es startet auf dem Gerät.",
+ "adventure.reset": "Von vorne",
+ "adventure.was_reset": "Das gespeicherte Spiel ist weg.",
+ "adventure.stop": "Spiel beenden",
+ "adventure.settings": "Einstellungen",
+ "adventure.pictures": "Bilder zeigen",
+ "adventure.music": "Musik von der Jamband",
+ "adventure.music_volume": "Musiklautstärke",
+ "adventure.music_hint": "Gespielt von ovos-skill-jamband; ohne sie sind die Abenteuer still."
+}

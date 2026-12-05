@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-adventure.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-adventure",
+  "package_name": "ovos-skill-adventure",
+  "pip_spec": "ovos-skill-adventure",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Aventuras",
+  "description": "Aventuras por voz: explora, apanha coisas e resolve enigmas com a voz, com imagens e música. Diz «vamos jogar uma aventura».",
+  "examples": [
+    "vamos jogar uma aventura",
+    "jogar o navio afundado",
+    "que aventuras tens?",
+    "olhar",
+    "apanha a lanterna",
+    "usa a chave na porta",
+    "ajuda",
+    "parar de jogar"
+  ],
+  "tags": [
+    "emkay",
+    "jogo",
+    "aventura",
+    "ficção interativa",
+    "crianças"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
+}

@@ -1,0 +1,80 @@
+{
+ "verbs": {
+  "look": [
+   "mira",
+   "examina",
+   "inspecciona",
+   "que é"
+  ],
+  "take": [
+   "colle",
+   "toma",
+   "recolle"
+  ],
+  "go": [
+   "vai",
+   "vai a",
+   "nada",
+   "nada ata",
+   "sube",
+   "baixa"
+  ],
+  "use": [
+   "usa",
+   "abre con"
+  ],
+  "inventory": [
+   "que teño",
+   "que levo",
+   "as miñas cousas",
+   "inventario"
+  ],
+  "hint": [
+   "axuda",
+   "unha pista",
+   "estou atascado"
+  ],
+  "where": [
+   "onde estou",
+   "mira arredor"
+  ]
+ },
+ "quit": [
+  "deixa de xogar",
+  "saír do xogo",
+  "quero parar",
+  "pausa"
+ ],
+ "restart": [
+  "comeza de novo",
+  "desde o principio",
+  "partida nova"
+ ],
+ "say": {
+  "unknown": [
+   "Non sei facer iso aquí. Di axuda se estás atascado."
+  ],
+  "nothing_special": "Non ves nada especial.",
+  "not_here": "Non ves iso aquí.",
+  "have_it": "Xa tes {name}.",
+  "cant_take": "Non podes coller iso.",
+  "taken": [
+   "Colles {name}."
+  ],
+  "cant_go": "Non podes ir por aí.",
+  "locked": "Está pechado con chave.",
+  "too_dark": "Por aí está escuro coma a boca do lobo. Necesitas luz.",
+  "use_what": "Usar que?",
+  "nothing_happens": "Non pasa nada.",
+  "carrying": "Levas {list}.",
+  "carrying_nothing": "Non levas nada.",
+  "no_hint": "Faino ben: segue explorando!",
+  "and": "e",
+  "no_adventures": "Aínda non teño aventuras. Busca unha na tenda.",
+  "which": "Que aventura? Teño {list}.",
+  "list": "Teño estas aventuras: {list}.",
+  "welcome_back": "Benvido de novo a {title}. Di comeza de novo para empezar outra vez.",
+  "bye": "A túa partida está gardada. Di continúa {title} para seguir.",
+  "won": "Conseguíchelo en {moves} movementos. Moi ben!"
+ }
+}

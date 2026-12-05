@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Adventures",
+ "adventure.intro": "Voice adventures: explore, pick things up and solve puzzles by voice, with pictures and music from the jam band. Say \"let's play an adventure\" – and \"help\" when you're stuck.",
+ "adventure.adventures": "Adventures",
+ "adventure.meta": "{rooms} places",
+ "adventure.saved": "Saved game",
+ "adventure.play": "Play on the device",
+ "adventure.started": "It starts on the device.",
+ "adventure.reset": "Start over",
+ "adventure.was_reset": "The saved game is gone.",
+ "adventure.stop": "Stop the game",
+ "adventure.settings": "Settings",
+ "adventure.pictures": "Show pictures",
+ "adventure.music": "Music from the jam band",
+ "adventure.music_volume": "Music volume",
+ "adventure.music_hint": "Played by ovos-skill-jamband; without it the adventures are quiet."
+}

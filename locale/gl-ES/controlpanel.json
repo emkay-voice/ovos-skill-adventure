@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Aventuras",
+ "adventure.intro": "Aventuras coa voz: explora, colle cousas e resolve enigmas, con imaxes e música da banda. Di «xoguemos a unha aventura» e «axuda» cando esteas atascado.",
+ "adventure.adventures": "Aventuras",
+ "adventure.meta": "{rooms} lugares",
+ "adventure.saved": "Partida gardada",
+ "adventure.play": "Xogar no dispositivo",
+ "adventure.started": "Comeza no dispositivo.",
+ "adventure.reset": "Comezar de novo",
+ "adventure.was_reset": "A partida gardada xa non está.",
+ "adventure.stop": "Parar a partida",
+ "adventure.settings": "Axustes",
+ "adventure.pictures": "Amosar imaxes",
+ "adventure.music": "Música da banda",
+ "adventure.music_volume": "Volume da música",
+ "adventure.music_hint": "Tócaa ovos-skill-jamband; sen ela, as aventuras son silenciosas."
+}

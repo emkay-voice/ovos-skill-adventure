@@ -1,0 +1,6 @@
+nu spelar vi ett äventyr
+(spela|starta) ett äventyr
+(spela|starta) {adventure}
+fortsätt {adventure}
+fortsätt äventyret
+jag vill spela ett äventyr

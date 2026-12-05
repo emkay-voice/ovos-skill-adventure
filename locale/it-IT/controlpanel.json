@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Avventure",
+ "adventure.intro": "Avventure a voce: esplora, raccogli oggetti e risolvi enigmi, con immagini e musica della band. Di' «giochiamo a un'avventura» e «aiuto» quando sei bloccato.",
+ "adventure.adventures": "Avventure",
+ "adventure.meta": "{rooms} luoghi",
+ "adventure.saved": "Partita salvata",
+ "adventure.play": "Gioca sul dispositivo",
+ "adventure.started": "Inizia sul dispositivo.",
+ "adventure.reset": "Ricomincia",
+ "adventure.was_reset": "La partita salvata non c'è più.",
+ "adventure.stop": "Ferma la partita",
+ "adventure.settings": "Impostazioni",
+ "adventure.pictures": "Mostra immagini",
+ "adventure.music": "Musica della band",
+ "adventure.music_volume": "Volume della musica",
+ "adventure.music_hint": "Suonata da ovos-skill-jamband; senza, le avventure sono silenziose."
+}

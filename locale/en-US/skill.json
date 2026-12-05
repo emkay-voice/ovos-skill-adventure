@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-adventure.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-adventure",
+  "package_name": "ovos-skill-adventure",
+  "pip_spec": "ovos-skill-adventure",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Adventures",
+  "description": "Voice adventures: explore, pick things up and solve puzzles by voice, with pictures and music. Say \"let's play an adventure\". Adventures come as plugins, or from skills made in Emkay Blocks.",
+  "examples": [
+    "let's play an adventure",
+    "play the sunken ship",
+    "what adventures do you have?",
+    "look",
+    "take the torch",
+    "use the key on the door",
+    "help",
+    "stop playing"
+  ],
+  "tags": [
+    "emkay",
+    "game",
+    "adventure",
+    "interactive fiction",
+    "kids"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
+}

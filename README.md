@@ -1,0 +1,94 @@
+# <img src='icon.png' card_color='#6D4C9F' width='50' height='50' style='vertical-align:bottom'/> Adventures
+
+**Voice adventures: explore, pick things up and solve puzzles by voice.** The room is on the screen,
+with the things in it and what you carry, and the jam band plays along. Made for
+[Emkay](https://emkay.ai), works on any OpenVoiceOS.
+
+This is the engine. The adventures themselves are plugins, so anyone can make a new one, as data:
+rooms, things, rules, pictures and music, in as many languages as you like. The first is
+[the sunken ship](https://github.com/emkay-voice/ovos-adventure-plugin-sunken-ship), built on Åke
+Forslund's Underwater Adventure.
+
+## Examples
+
+```
+"let's play an adventure"            "what adventures do you have?"
+"play the sunken ship"               "continue the sunken ship"
+"look"  "look at the plaque"         "take the torch"
+"go out"  "go to the galley"  "up"   "use the key on the door"
+"what am I carrying?"  "where am I?" "help"
+"start over"                         "stop playing"
+
+"nu spiller vi et eventyr", "spil det sunkne skib", "tag lygten", "brug nøglen på døren",
+"hjælp", "hold op med at spille"                                        (Danish)
+```
+
+While you play, everything you say goes to the game – until you say *stop playing*, or a few minutes
+pass in silence. **Help** gives a hint for the problem you are stuck on: a small one first, then a
+bigger one, and at last the answer.
+
+## Saved as you go
+
+The game is saved after every move. Say *continue the sunken ship* and you are back where you were,
+tomorrow too. With [My Emkay](https://github.com/emkay-voice/ovos-PHAL-plugin-sync) the save follows
+you to your other devices: start in the kitchen, carry on in the living room.
+
+## Pictures and music
+
+Each room is a picture, and the things in it are drawn on top: take the torch, and it leaves the floor
+and turns up in the strip of things you carry at the bottom. In a dark room only the torch's circle of
+light is seen.
+
+The music comes from [the jam band](https://github.com/emkay-voice/ovos-skill-jamband) as quiet
+background music, and each adventure picks its own style and tempo; when you win it changes. No jam
+band, no music: the adventures work without it.
+
+## Make your own adventure
+
+Two ways:
+
+- **As a plugin**: a Python package with `adventure.json`, the texts in `locale/<lang>/adventure.json`
+  and pictures in `pictures/*.svg`, and an entry point in the group `ovos.adventure`. The format is in
+  [ADVENTURES.md](ADVENTURES.md); the sunken ship is a complete example.
+- **In [Emkay Blocks](https://blocks.emkay.ai)**: put rooms, exits, things and rules together as
+  blocks, give the rooms a picture and the adventure music from the jam band, and Blocks makes it a
+  skill. That skill hands its adventure to this one over the bus (`ovos.adventure.register`).
+
+## Settings
+
+In the control panel (*Adventures*, under Everyday): see the adventures installed and the saved games,
+start one on the device, start over, stop – and:
+
+- **Show pictures** – on.
+- **Music from the jam band** – on, at **30 %** (the adventure's own volume; 60 % is twice as loud).
+
+## For developers
+
+On the bus, under `ovos.adventure.`:
+
+- `register` `{id, adventure, texts: {lang: {...}}, pictures: {name: svg}}` – an adventure from a skill;
+  `unregister` `{id}`. At start the skill sends `ovos.adventure.discover`, and a skill with an
+  adventure answers by registering it again.
+- `start` `{id, fresh?}`, `stop`, `reset` `{id}`, `list` → `list.response` `{adventures: [...]}`.
+
+The engine (`engine.py`) is plain Python with no OVOS in it: `Adventure(id, data, texts)` and
+`Engine(adventure, game, words).handle("take the torch")`. The game is a small dict that is saved as
+JSON.
+
+## Languages
+
+Catalan, Danish, Dutch, English, French, Galician, German, Italian, Norwegian (bokmål), Portuguese
+(Brazil and Portugal), Spanish, Swedish and Basque. Everything except English and Danish is machine
+translated and only loosely read through by a native Dane – corrections are very welcome.
+
+## Category
+
+**Entertainment**
+
+## Tags
+
+#game #adventure #interactive-fiction #kids #emkay
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.

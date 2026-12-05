@@ -1,0 +1,82 @@
+{
+ "verbs": {
+  "look": [
+   "schau",
+   "schau dir an",
+   "sieh dir an",
+   "untersuche",
+   "was ist"
+  ],
+  "take": [
+   "nimm",
+   "heb auf",
+   "hol"
+  ],
+  "go": [
+   "geh",
+   "geh zu",
+   "schwimm",
+   "schwimm zu",
+   "kletter"
+  ],
+  "use": [
+   "benutze",
+   "verwende",
+   "schließ auf mit"
+  ],
+  "inventory": [
+   "was habe ich",
+   "was trage ich",
+   "meine sachen",
+   "inventar"
+  ],
+  "hint": [
+   "hilfe",
+   "einen tipp",
+   "ich komme nicht weiter"
+  ],
+  "where": [
+   "wo bin ich",
+   "schau dich um",
+   "sieh dich um"
+  ]
+ },
+ "quit": [
+  "hör auf zu spielen",
+  "spiel beenden",
+  "ich will aufhören",
+  "pause"
+ ],
+ "restart": [
+  "von vorne",
+  "neu anfangen",
+  "neues spiel"
+ ],
+ "say": {
+  "unknown": [
+   "Das weiß ich hier nicht zu machen. Sag hilfe, wenn du nicht weiterkommst."
+  ],
+  "nothing_special": "Du siehst nichts Besonderes.",
+  "not_here": "Das siehst du hier nicht.",
+  "have_it": "Du hast {name} schon.",
+  "cant_take": "Das kannst du nicht nehmen.",
+  "taken": [
+   "Du nimmst {name}."
+  ],
+  "cant_go": "Da kannst du nicht hin.",
+  "locked": "Es ist verschlossen.",
+  "too_dark": "Dort ist es stockdunkel. Du brauchst Licht.",
+  "use_what": "Was benutzen?",
+  "nothing_happens": "Nichts passiert.",
+  "carrying": "Du hast {list}.",
+  "carrying_nothing": "Du trägst nichts bei dir.",
+  "no_hint": "Du machst das gut – erkunde weiter!",
+  "and": "und",
+  "no_adventures": "Ich habe noch keine Abenteuer. Such eins im Store.",
+  "which": "Welches Abenteuer? Ich habe {list}.",
+  "list": "Ich habe diese Abenteuer: {list}.",
+  "welcome_back": "Willkommen zurück bei {title}. Sag von vorne, um neu zu beginnen.",
+  "bye": "Dein Spiel ist gespeichert. Sag mach mit {title} weiter, um fortzufahren.",
+  "won": "Geschafft, in {moves} Zügen. Gut gemacht!"
+ }
+}

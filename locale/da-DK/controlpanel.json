@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Eventyr",
+ "adventure.intro": "Eventyr med stemmen: udforsk, saml ting op og løs gåder med stemmen, med billeder og musik fra jambandet. Sig »lad os spille et eventyr« – og »hjælp«, når du sidder fast.",
+ "adventure.adventures": "Eventyr",
+ "adventure.meta": "{rooms} steder",
+ "adventure.saved": "Gemt spil",
+ "adventure.play": "Spil på enheden",
+ "adventure.started": "Det starter på enheden.",
+ "adventure.reset": "Start forfra",
+ "adventure.was_reset": "Det gemte spil er væk.",
+ "adventure.stop": "Stop spillet",
+ "adventure.settings": "Indstillinger",
+ "adventure.pictures": "Vis billeder",
+ "adventure.music": "Musik fra jambandet",
+ "adventure.music_volume": "Musikkens lydstyrke",
+ "adventure.music_hint": "Spillet af ovos-skill-jamband; uden den er eventyrene stille."
+}

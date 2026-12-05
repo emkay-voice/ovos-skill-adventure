@@ -1,0 +1,17 @@
+{
+ "adventure.title": "Abenturak",
+ "adventure.intro": "Ahots bidezko abenturak: arakatu, jaso gauzak eta ebatzi igarkizunak, irudiekin eta bandaren musikarekin. Esan «jolas dezagun abentura batean», eta «laguntza» trabatuta zaudenean.",
+ "adventure.adventures": "Abenturak",
+ "adventure.meta": "{rooms} leku",
+ "adventure.saved": "Gordetako jokoa",
+ "adventure.play": "Jolastu gailuan",
+ "adventure.started": "Gailuan hasten da.",
+ "adventure.reset": "Hasi berriro",
+ "adventure.was_reset": "Gordetako jokoa ezabatu da.",
+ "adventure.stop": "Gelditu jokoa",
+ "adventure.settings": "Ezarpenak",
+ "adventure.pictures": "Erakutsi irudiak",
+ "adventure.music": "Bandaren musika",
+ "adventure.music_volume": "Musikaren bolumena",
+ "adventure.music_hint": "ovos-skill-jamband-ek jotzen du; hura gabe abenturak isilik daude."
+}

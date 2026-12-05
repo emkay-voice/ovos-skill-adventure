@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-adventure.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-adventure",
+  "package_name": "ovos-skill-adventure",
+  "pip_spec": "ovos-skill-adventure",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Äventyr",
+  "description": "Röständventyr: utforska, plocka upp saker och lös gåtor med rösten, med bilder och musik. Säg »nu spelar vi ett äventyr«.",
+  "examples": [
+    "nu spelar vi ett äventyr",
+    "spela det sjunkna skeppet",
+    "vilka äventyr har du?",
+    "titta",
+    "ta lampan",
+    "använd nyckeln på dörren",
+    "hjälp",
+    "sluta spela"
+  ],
+  "tags": [
+    "emkay",
+    "spel",
+    "äventyr",
+    "interaktiv fiktion",
+    "barn"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
+}

@@ -1,0 +1,81 @@
+{
+ "verbs": {
+  "look": [
+   "mira",
+   "examina",
+   "inspecciona",
+   "qué es"
+  ],
+  "take": [
+   "coge",
+   "toma",
+   "recoge",
+   "agarra"
+  ],
+  "go": [
+   "ve",
+   "ve a",
+   "nada",
+   "nada hasta",
+   "sube",
+   "baja"
+  ],
+  "use": [
+   "usa",
+   "abre con"
+  ],
+  "inventory": [
+   "qué tengo",
+   "qué llevo",
+   "mis cosas",
+   "inventario"
+  ],
+  "hint": [
+   "ayuda",
+   "una pista",
+   "estoy atascado"
+  ],
+  "where": [
+   "dónde estoy",
+   "mira alrededor"
+  ]
+ },
+ "quit": [
+  "deja de jugar",
+  "salir del juego",
+  "quiero parar",
+  "pausa"
+ ],
+ "restart": [
+  "empieza de nuevo",
+  "desde el principio",
+  "nueva partida"
+ ],
+ "say": {
+  "unknown": [
+   "No sé hacer eso aquí. Di ayuda si estás atascado."
+  ],
+  "nothing_special": "No ves nada especial.",
+  "not_here": "No ves eso aquí.",
+  "have_it": "Ya tienes {name}.",
+  "cant_take": "No puedes coger eso.",
+  "taken": [
+   "Coges {name}."
+  ],
+  "cant_go": "No puedes ir por ahí.",
+  "locked": "Está cerrado con llave.",
+  "too_dark": "Está oscuro como boca de lobo. Necesitas luz.",
+  "use_what": "¿Usar qué?",
+  "nothing_happens": "No pasa nada.",
+  "carrying": "Llevas {list}.",
+  "carrying_nothing": "No llevas nada.",
+  "no_hint": "Lo estás haciendo bien: ¡sigue explorando!",
+  "and": "y",
+  "no_adventures": "Aún no tengo aventuras. Busca una en la tienda.",
+  "which": "¿Qué aventura? Tengo {list}.",
+  "list": "Tengo estas aventuras: {list}.",
+  "welcome_back": "Bienvenido de nuevo a {title}. Di empieza de nuevo para volver a empezar.",
+  "bye": "Tu partida está guardada. Di continúa {title} para seguir.",
+  "won": "Lo conseguiste en {moves} movimientos. ¡Bien hecho!"
+ }
+}

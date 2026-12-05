@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-adventure.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-adventure",
+  "package_name": "ovos-skill-adventure",
+  "pip_spec": "ovos-skill-adventure",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Abenturak",
+  "description": "Ahots bidezko abenturak: arakatu, jaso gauzak eta ebatzi igarkizunak ahotsarekin, irudiekin eta musikarekin. Esan «jolas dezagun abentura batean».",
+  "examples": [
+    "jolas dezagun abentura batean",
+    "jolastu itsasontzi hondoratuan",
+    "zer abentura dituzu?",
+    "begiratu",
+    "hartu linterna",
+    "erabili giltza atean",
+    "laguntza",
+    "utzi jolasteari"
+  ],
+  "tags": [
+    "emkay",
+    "jokoa",
+    "abentura",
+    "fikzio interaktiboa",
+    "haurrak"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
+}

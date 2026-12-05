@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-adventure.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-adventure",
+  "package_name": "ovos-skill-adventure",
+  "pip_spec": "ovos-skill-adventure",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Aventures",
+  "description": "Aventures amb la veu: explora, agafa coses i resol enigmes amb la veu, amb imatges i música. Digues «juguem a una aventura».",
+  "examples": [
+    "juguem a una aventura",
+    "juga al vaixell enfonsat",
+    "quines aventures tens?",
+    "mira",
+    "agafa la llanterna",
+    "fes servir la clau a la porta",
+    "ajuda",
+    "deixa de jugar"
+  ],
+  "tags": [
+    "emkay",
+    "joc",
+    "aventura",
+    "ficció interactiva",
+    "nens"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
+}

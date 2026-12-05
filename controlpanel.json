@@ -1,0 +1,77 @@
+{
+ "controlpanel": 1,
+ "id": "adventure",
+ "title": "adventure.title",
+ "group": "everyday",
+ "order": 74,
+ "icon": "controlpanel.svg",
+ "bus": "ovos.adventure.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "adventure.intro"
+  },
+  {
+   "type": "list",
+   "heading": "adventure.adventures",
+   "query": "ovos.adventure.list",
+   "key": "id",
+   "title": "{title}",
+   "text": "{text}",
+   "meta": "adventure.meta",
+   "refresh": 10,
+   "actions": [
+    {
+     "label": "adventure.play",
+     "send": "ovos.adventure.start",
+     "done": "adventure.started"
+    },
+    {
+     "label": "adventure.reset",
+     "send": "ovos.adventure.reset",
+     "done": "adventure.was_reset"
+    }
+   ]
+  },
+  {
+   "type": "actions",
+   "actions": [
+    {
+     "label": "adventure.stop",
+     "send": "ovos.adventure.stop"
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "adventure.settings",
+   "save": {
+    "settings": true
+   },
+   "fields": [
+    {
+     "name": "pictures",
+     "label": "adventure.pictures",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "music",
+     "label": "adventure.music",
+     "type": "checkbox",
+     "default": true,
+     "hint": "adventure.music_hint"
+    },
+    {
+     "name": "music_volume",
+     "label": "adventure.music_volume",
+     "type": "slider",
+     "default": 30,
+     "min": 5,
+     "max": 100,
+     "step": 5
+    }
+   ]
+  }
+ ]
+}

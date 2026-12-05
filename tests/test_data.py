@@ -1,0 +1,41 @@
+"""Every language has every word and text, and the panel's page agrees with them."""
+import re
+
+import pytest
+
+from conftest import LANGS, ROOT, load
+
+
+def _fields(text):
+    return [set(re.findall(r"\{\w+\}", t)) for t in (text if isinstance(text, list) else [text])]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_every_language_has_every_word(lang):
+    english = load(ROOT / "locale" / "en-US" / "adventure.json")
+    words = load(ROOT / "locale" / lang / "adventure.json")
+    assert set(words["verbs"]) == set(english["verbs"]) and all(words["verbs"].values())
+    assert words["quit"] and words["restart"]
+    assert set(words["say"]) == set(english["say"])
+    for key, text in english["say"].items():
+        for fields in _fields(words["say"][key]):
+            assert fields == _fields(text)[0], (lang, key)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_intents_and_skill_json(lang):
+    for name in ("play", "list"):
+        lines = [l for l in (ROOT / "locale" / lang / f"{name}.intent").read_text(encoding="utf-8").splitlines() if l]
+        assert len(lines) >= 3
+        for line in lines:
+            assert line.count("(") == line.count(")") and set(re.findall(r"\{(\w+)\}", line)) <= {"adventure"}
+    info = load(ROOT / "locale" / lang / "skill.json")
+    assert info["skill_id"] == "ovos-skill-adventure.emkay-voice" and "emkay" in info["tags"]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_control_panel_texts(lang):
+    page = (ROOT / "controlpanel.json").read_text(encoding="utf-8")
+    wanted = set(re.findall(r'"(adventure\.[\w.]+)"', page))
+    texts = load(ROOT / "locale" / lang / "controlpanel.json")
+    assert wanted <= set(texts), sorted(wanted - set(texts))

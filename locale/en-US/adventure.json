@@ -1,0 +1,94 @@
+{
+ "verbs": {
+  "look": [
+   "look",
+   "look at",
+   "examine",
+   "inspect",
+   "check",
+   "what is"
+  ],
+  "take": [
+   "take",
+   "pick up",
+   "grab",
+   "get"
+  ],
+  "go": [
+   "go",
+   "go to",
+   "swim",
+   "swim to",
+   "enter",
+   "walk",
+   "climb"
+  ],
+  "use": [
+   "use",
+   "unlock",
+   "put"
+  ],
+  "inventory": [
+   "inventory",
+   "what am i carrying",
+   "what do i have",
+   "what have i got",
+   "my things"
+  ],
+  "hint": [
+   "help",
+   "hint",
+   "give me a hint",
+   "i'm stuck",
+   "i am stuck"
+  ],
+  "where": [
+   "where am i",
+   "look around"
+  ]
+ },
+ "quit": [
+  "stop playing",
+  "quit",
+  "quit the game",
+  "exit the game",
+  "i want to stop",
+  "save and quit",
+  "pause the game"
+ ],
+ "restart": [
+  "start over",
+  "from the beginning",
+  "restart",
+  "new game"
+ ],
+ "say": {
+  "unknown": [
+   "I don't know how to do that here. Say help if you're stuck.",
+   "Hmm, try another way. Say help for a hint."
+  ],
+  "nothing_special": "You see nothing special.",
+  "not_here": "You don't see that here.",
+  "have_it": "You already have {name}.",
+  "cant_take": "You can't take that.",
+  "taken": [
+   "You take {name}.",
+   "Taken: {name}."
+  ],
+  "cant_go": "You can't go that way.",
+  "locked": "It's locked.",
+  "too_dark": "It's pitch dark that way. You'd need some light.",
+  "use_what": "Use what?",
+  "nothing_happens": "Nothing happens.",
+  "carrying": "You're carrying {list}.",
+  "carrying_nothing": "You aren't carrying anything.",
+  "no_hint": "You're doing fine – keep exploring!",
+  "and": "and",
+  "no_adventures": "I don't have any adventures yet. Look for one in the store.",
+  "which": "Which adventure? I have {list}.",
+  "list": "I have these adventures: {list}.",
+  "welcome_back": "Welcome back to {title}. Say start over to begin again.",
+  "bye": "Your game is saved. Say continue {title} to carry on.",
+  "won": "You did it, in {moves} moves. Well done!"
+ }
+}

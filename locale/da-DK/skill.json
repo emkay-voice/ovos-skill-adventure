@@ -1,0 +1,28 @@
+{
+  "skill_id": "ovos-skill-adventure.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-adventure",
+  "package_name": "ovos-skill-adventure",
+  "pip_spec": "ovos-skill-adventure",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Eventyr",
+  "description": "Eventyr med stemmen: udforsk, saml ting op og løs gåder med stemmen, med billeder og musik. Sig »lad os spille et eventyr«. Eventyrene kommer som plugins eller fra skills lavet i Emkay Blocks.",
+  "examples": [
+    "lad os spille et eventyr",
+    "spil det sunkne skib",
+    "hvilke eventyr har du?",
+    "kig",
+    "tag lygten",
+    "brug nøglen på døren",
+    "hjælp",
+    "stop spillet"
+  ],
+  "tags": [
+    "emkay",
+    "spil",
+    "eventyr",
+    "interaktiv fiktion",
+    "børn"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
+}
