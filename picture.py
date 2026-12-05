@@ -72,7 +72,7 @@ def compose(adventure, engine, title=""):
             parts.append(f'<g transform="translate({x} {y}) scale({size / 100:.3f})">'
                          f'{_defs_free(inner(pic), "voice-" + name)}</g>')
     # a dark room is seen by the light you carry: a cone, dark around it
-    if data.get("dark"):
+    if engine.is_dark(room):
         parts.append('<defs><radialGradient id="torch" cx="0.5" cy="0.55" r="0.6">'
                      '<stop offset="0.35" stop-color="#000" stop-opacity="0"/>'
                      '<stop offset="1" stop-color="#000" stop-opacity="0.82"/></radialGradient></defs>'

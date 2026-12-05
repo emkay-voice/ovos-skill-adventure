@@ -127,6 +127,13 @@ class Engine:
             if f not in self.g["flags"]:
                 self.g["flags"].append(f)
 
+    def is_dark(self, room):
+        """Is a room dark? "dark": true - or a condition: dark while it holds (while you wear the cloak)."""
+        dark = self.a.rooms.get(room, {}).get("dark")
+        if isinstance(dark, (str, list)):
+            return all(self._has(c) for c in _list(dark))
+        return bool(dark)
+
     def visible(self, item):
         """Is a thing to be seen where it is? A hidden thing once shown."""
         data = self.a.items.get(item, {})
@@ -288,11 +295,12 @@ class Engine:
         if not exits:
             return self._say("cant_go")
         e = self.a.exits(self.g["room"])[exits[0]]
-        if e.get("locked") and not self._has(e["locked"]):
+        if e.get("locked") and not all(self._has(c) for c in _list(e["locked"])):
             return self.a.say(e.get("locked_say", "")) or self._say("locked")
         to = e["to"]
-        if self.a.rooms[to].get("dark") and not self.has_light():
-            return self.a.say(self.a.data.get("dark_say", "")) or self._say("too_dark")
+        if self.is_dark(to) and not self.has_light():
+            say = self.a.rooms[to].get("dark_say") or self.a.data.get("dark_say", "")
+            return self.a.say(say) or self._say("too_dark")
         rule, ok = self._rule("go", to)
         if rule and ok:
             # what happens on the way: said after the room, unless it took you somewhere else

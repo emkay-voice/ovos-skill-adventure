@@ -28,6 +28,7 @@ A skill can bring the same three things over the bus instead – see "From a ski
  "id": "sunken-ship",
  "start": "cabin",
  "win": "outside",
+ "inventory": [],
  "music": {"style": "bossa", "tempo": 62, "parts": ["bass", "piano", "strings"], "volume": 0.25},
  "win_music": {"style": "reggae", "tempo": 96},
  "rooms": {...},
@@ -37,7 +38,7 @@ A skill can bring the same three things over the bus instead – see "From a ski
 }
 ```
 
-You win by reaching the `win` room. The music is the jam band's background music: any of its styles,
+You win by reaching the `win` room. `inventory`: what the player carries from the start. The music is the jam band's background music: any of its styles,
 the parts to play, and the volume (0–1; the player's setting of 30 % plays it as given). A room can have its own
 `music`.
 
@@ -54,7 +55,9 @@ the parts to play, and the volume (0–1; the player's setting of 30 % plays it 
   `<room>.<key>` (`cabin.hatch`) – that is what rules and texts use.
 - `locked`: a condition that must be true to go through; `locked_say`: what is said otherwise.
 - `dark`: you can't go in without something giving light (an item with `"light": true`). A
-  `dark_say` at the top says what is said then.
+  `dark_say` – in the room, or at the top for every dark room – says what is said then. `dark` can
+  also be a condition: the room is dark while it holds (`"has:cloak"`: dark while you wear the cloak).
+- `locked` can be a list: all of them must hold (`["has:gold", "has:silver"]`).
 
 ### Things
 

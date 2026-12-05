@@ -109,3 +109,18 @@ def test_a_voice_speaks_with_its_lamp_lit(mini, words):
     assert e.voice == "ai" and 'id="voice-ai-on"' in compose(mini, e)
     e.handle("look")
     assert e.voice is None
+
+
+def test_dark_while_and_locked_by_more(mini, words):
+    mini.data["rooms"]["cellar"]["dark"] = "has:key"          # dark while you carry the key
+    mini.data["rooms"]["hall"]["exits"]["garden"]["locked"] = ["has:lamp", "door_open"]
+    g = mini.new_game()
+    e = Engine(mini, g, words)
+    e.handle("go to the cellar")
+    assert g["room"] == "cellar"                              # no key yet: light enough
+    g["room"], g["flags"] = "hall", ["door_open"]
+    e.handle("go out")
+    assert g["room"] == "hall"                                # the door is open, but no lamp
+    e.handle("take the lamp")
+    e.handle("go out")
+    assert g["won"]
