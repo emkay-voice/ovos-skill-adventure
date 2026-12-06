@@ -104,6 +104,12 @@ class Adventure:
             return self.rooms[room]["music"]
         return self.data.get("music")
 
+    def max_points(self):
+        """The most points there are: "max_points", or every rule's points added up."""
+        if self.data.get("max_points"):
+            return int(self.data["max_points"])
+        return sum(int(r.get("points", 0)) for r in self.actions)
+
     def new_game(self):
         start = self.data["start"]
         return {"room": start, "inventory": list(self.data.get("inventory", [])), "flags": [],
@@ -271,6 +277,11 @@ class Engine:
             if item in self.g["inventory"]:
                 self.g["inventory"].remove(item)
             self.g.setdefault("gone", []).append(item)
+        if rule.get("points"):
+            at = self.a.actions.index(rule)
+            if at not in self.g.setdefault("scored", []):
+                self.g["scored"].append(at)
+                self.g["points"] = self.g.get("points", 0) + int(rule["points"])
         text = self.a.say(rule["say"]) if rule.get("say") else ""
         if rule.get("voice") and text:
             self.voice = rule["voice"]
@@ -336,7 +347,10 @@ class Engine:
             self.g["visited"].append(room)
         if room == self.a.data.get("win") or self.a.rooms[room].get("win"):
             self.g["won"] = True
-            return " ".join(self.a.texts.get("win", [])) or self.describe()
+            text = " ".join(self.a.texts.get("win", [])) or self.describe()
+            if self.a.max_points():
+                text += " " + self._say("score", points=self.g.get("points", 0), max=self.a.max_points())
+            return text
         return self.describe()
 
     def _use(self, named):
@@ -372,6 +386,12 @@ class Engine:
                 self.g["hint"] = n + 1
                 return self.a.say(steps[n])
         return self._say("no_hint")
+
+    def _score(self, named):
+        """Points, in an adventure that keeps score: "points" on a rule, given once."""
+        if not self.a.max_points():
+            return self._say("no_score")
+        return self._say("score", points=self.g.get("points", 0), max=self.a.max_points())
 
     def _where(self, named):
         return self.describe()

@@ -98,6 +98,10 @@ about; `use` can have `on` – a thing or an exit id, or `*` for anything.
 - What happens: `set` (flags), `show` (hidden things), `give` (into the player's hands), `remove`
   (used up, gone), `move` (to a room), `say` (a text key).
 
+- `points`: points for doing it, given only the first time. *Score* tells the player how many they
+  have; at the end the win says it too. The most there are is every rule's points added up, or
+  `"max_points"` at the top when some can't all be had (two ways to solve the same thing).
+
 A `go` rule happens on the way in: the room is described first, then what the rule says – unless the
 rule `move`s you somewhere else.
 

@@ -37,6 +37,12 @@
   "non nago",
   "begiratu inguruan"
  ],
+ "verbs.score": [
+  "puntuazioa",
+  "puntuak",
+  "zenbat puntu ditut",
+  "nire puntuak"
+ ],
  "quit": [
   "utzi jolasteari",
   "irten jokotik",
@@ -72,5 +78,7 @@
  "say.list": "Abentura hauek ditut: {list}.",
  "say.welcome_back": "Ongi etorri berriro {title} abenturara. Esan hasi berriro berriz hasteko.",
  "say.bye": "Zure jokoa gorde da. Esan jarraitu {title} aurrera egiteko.",
- "say.won": "Lortu duzu, {moves} mugimendutan. Oso ondo!"
+ "say.won": "Lortu duzu, {moves} mugimendutan. Oso ondo!",
+ "say.score": "{points} puntu dituzu, {max}etik.",
+ "say.no_score": "Abentura honek ez ditu puntuak zenbatzen."
 }

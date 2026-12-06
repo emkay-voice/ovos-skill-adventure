@@ -42,6 +42,12 @@
   "on soc",
   "mira al voltant"
  ],
+ "verbs.score": [
+  "puntuació",
+  "punts",
+  "quants punts tinc",
+  "els meus punts"
+ ],
  "quit": [
   "deixa de jugar",
   "surt del joc",
@@ -77,5 +83,7 @@
  "say.list": "Tinc aquestes aventures: {list}.",
  "say.welcome_back": "Benvingut de nou a {title}. Digues torna a començar per començar de nou.",
  "say.bye": "La partida està desada. Digues continua {title} per seguir.",
- "say.won": "Ho has aconseguit en {moves} moviments. Molt bé!"
+ "say.won": "Ho has aconseguit en {moves} moviments. Molt bé!",
+ "say.score": "Tens {points} de {max} punts.",
+ "say.no_score": "Aquesta aventura no compta punts."
 }

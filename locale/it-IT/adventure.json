@@ -41,6 +41,12 @@
   "dove sono",
   "guardati intorno"
  ],
+ "verbs.score": [
+  "punteggio",
+  "punti",
+  "quanti punti ho",
+  "i miei punti"
+ ],
  "quit": [
   "smetti di giocare",
   "esci dal gioco",
@@ -76,5 +82,7 @@
  "say.list": "Ho queste avventure: {list}.",
  "say.welcome_back": "Bentornato in {title}. Di' ricomincia per ripartire da capo.",
  "say.bye": "La partita è salvata. Di' continua {title} per riprendere.",
- "say.won": "Ce l'hai fatta in {moves} mosse. Bravo!"
+ "say.won": "Ce l'hai fatta in {moves} mosse. Bravo!",
+ "say.score": "Hai {points} punti su {max}.",
+ "say.no_score": "Questa avventura non conta i punti."
 }

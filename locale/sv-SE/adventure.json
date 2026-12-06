@@ -41,6 +41,12 @@
   "titta dig omkring",
   "se dig omkring"
  ],
+ "verbs.score": [
+  "poäng",
+  "mina poäng",
+  "hur många poäng har jag",
+  "score"
+ ],
  "quit": [
   "sluta spela",
   "avsluta spelet",
@@ -76,5 +82,7 @@
  "say.list": "Jag har de här äventyren: {list}.",
  "say.welcome_back": "Välkommen tillbaka till {title}. Säg börja om för att starta igen.",
  "say.bye": "Ditt spel är sparat. Säg fortsätt {title} för att spela vidare.",
- "say.won": "Du klarade det på {moves} drag. Bra gjort!"
+ "say.won": "Du klarade det på {moves} drag. Bra gjort!",
+ "say.score": "Du har {points} av {max} poäng.",
+ "say.no_score": "Det här äventyret räknar inte poäng."
 }

@@ -41,6 +41,12 @@
   "onde estou",
   "mira arredor"
  ],
+ "verbs.score": [
+  "puntuación",
+  "puntos",
+  "cantos puntos teño",
+  "os meus puntos"
+ ],
  "quit": [
   "deixa de xogar",
   "saír do xogo",
@@ -76,5 +82,7 @@
  "say.list": "Teño estas aventuras: {list}.",
  "say.welcome_back": "Benvido de novo a {title}. Di comeza de novo para empezar outra vez.",
  "say.bye": "A túa partida está gardada. Di continúa {title} para seguir.",
- "say.won": "Conseguíchelo en {moves} movementos. Moi ben!"
+ "say.won": "Conseguíchelo en {moves} movementos. Moi ben!",
+ "say.score": "Tes {points} de {max} puntos.",
+ "say.no_score": "Esta aventura non conta puntos."
 }

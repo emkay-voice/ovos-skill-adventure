@@ -43,6 +43,12 @@
   "schau dich um",
   "sieh dich um"
  ],
+ "verbs.score": [
+  "punkte",
+  "punktestand",
+  "wie viele punkte habe ich",
+  "score"
+ ],
  "quit": [
   "hör auf zu spielen",
   "spiel beenden",
@@ -78,5 +84,7 @@
  "say.list": "Ich habe diese Abenteuer: {list}.",
  "say.welcome_back": "Willkommen zurück bei {title}. Sag von vorne, um neu zu beginnen.",
  "say.bye": "Dein Spiel ist gespeichert. Sag mach mit {title} weiter, um fortzufahren.",
- "say.won": "Geschafft, in {moves} Zügen. Gut gemacht!"
+ "say.won": "Geschafft, in {moves} Zügen. Gut gemacht!",
+ "say.score": "Du hast {points} von {max} Punkten.",
+ "say.no_score": "Dieses Abenteuer zählt keine Punkte."
 }

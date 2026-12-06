@@ -40,6 +40,12 @@
   "hvor er jeg",
   "se deg rundt"
  ],
+ "verbs.score": [
+  "poeng",
+  "poengene mine",
+  "hvor mange poeng har jeg",
+  "score"
+ ],
  "quit": [
   "slutt å spille",
   "avslutt spillet",
@@ -75,5 +81,7 @@
  "say.list": "Jeg har disse eventyrene: {list}.",
  "say.welcome_back": "Velkommen tilbake til {title}. Si begynn på nytt for å starte igjen.",
  "say.bye": "Spillet ditt er lagret. Si fortsett {title} for å spille videre.",
- "say.won": "Du klarte det på {moves} trekk. Bra jobba!"
+ "say.won": "Du klarte det på {moves} trekk. Bra jobba!",
+ "say.score": "Du har {points} av {max} poeng.",
+ "say.no_score": "Dette eventyret teller ikke poeng."
 }

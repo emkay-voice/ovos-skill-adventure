@@ -51,6 +51,12 @@
   "kig dig omkring",
   "se dig omkring"
  ],
+ "verbs.score": [
+  "point",
+  "mine point",
+  "hvor mange point har jeg",
+  "score"
+ ],
  "quit": [
   "stop spillet",
   "stop eventyret",
@@ -91,5 +97,7 @@
  "say.list": "Jeg har disse eventyr: {list}.",
  "say.welcome_back": "Velkommen tilbage til {title}. Sig start forfra for at begynde igen.",
  "say.bye": "Dit spil er gemt. Sig fortsæt {title} for at spille videre.",
- "say.won": "Du klarede det på {moves} træk. Godt gået!"
+ "say.won": "Du klarede det på {moves} træk. Godt gået!",
+ "say.score": "Du har {points} af {max} point.",
+ "say.no_score": "Det her eventyr tæller ikke point."
 }

@@ -133,3 +133,18 @@ def test_nest_flat_texts():
     assert nest(flat) == {"title": "T", "rooms": {"hall": {"name": "the hall"}}, "exits": {"hall.garden": {"names": ["out"]}},
                           "items": {"lamp": {"here": "A lamp."}}, "flags": {"hall:lit": "It is light."},
                           "say": {"hint": "Look."}, "verbs": {"look": ["look"]}}
+
+
+def test_points_once_and_said_at_the_end(mini, words):
+    assert mini.max_points() == 0
+    e = Engine(mini, mini.new_game(), words)
+    assert e.handle("score") == "This adventure doesn't count points."
+    next(r for r in mini.actions if r.get("look") == "picture")["points"] = 5
+    next(r for r in mini.actions if r.get("use") == "key")["points"] = 3
+    assert mini.max_points() == 8
+    play(e, "take the lamp", "go to the cellar", "look at the picture", "look at the picture")
+    assert e.handle("what is my score") == "You have 5 of 8 points."
+    play(e, "take the key", "go to the hall", "use the key on the front door")
+    assert e.handle("go out").endswith("You have 8 of 8 points.")
+    mini.data["max_points"] = 10
+    assert mini.max_points() == 10

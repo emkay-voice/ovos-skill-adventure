@@ -40,6 +40,12 @@
   "waar ben ik",
   "kijk om je heen"
  ],
+ "verbs.score": [
+  "punten",
+  "score",
+  "hoeveel punten heb ik",
+  "mijn score"
+ ],
  "quit": [
   "stop met spelen",
   "stop het spel",
@@ -75,5 +81,7 @@
  "say.list": "Ik heb deze avonturen: {list}.",
  "say.welcome_back": "Welkom terug bij {title}. Zeg opnieuw beginnen om opnieuw te starten.",
  "say.bye": "Je spel is bewaard. Zeg ga verder met {title} om door te spelen.",
- "say.won": "Het is je gelukt, in {moves} zetten. Goed gedaan!"
+ "say.won": "Het is je gelukt, in {moves} zetten. Goed gedaan!",
+ "say.score": "Je hebt {points} van de {max} punten.",
+ "say.no_score": "Dit avontuur telt geen punten."
 }
