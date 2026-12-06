@@ -12,7 +12,7 @@ Forslund's Underwater Adventure.
 ## Examples
 
 ```
-"let's play an adventure"            "what adventures do you have?"
+"let's play an adventure"            "what adventures do you have?"  "what games can I play?"
 "play the sunken ship"               "continue the sunken ship"
 "look"  "look at the plaque"         "take the torch"
 "go out"  "go to the galley"  "up"   "use the key on the door"
@@ -26,6 +26,15 @@ Forslund's Underwater Adventure.
 While you play, everything you say goes to the game – until you say *stop playing*, or a few minutes
 pass in silence. **Help** gives a hint for the problem you are stuck on: a small one first, then a
 bigger one, and at last the answer.
+
+## "Play ..." and OCP
+
+OpenVoiceOS lets its media player (OCP) answer every *play ...*. So the skill is a common play
+skill too: when OCP searches for "the sunken ship", the skill answers with the adventure as a game
+(`MediaType.GAME`), and OCP hands it over. *Play an adventure* (or *play a game*) without a name, and
+the skill asks which one. The adventures are in OCP's menu on the screen too, and when a game ends,
+OCP is told, so *pause*, *next* and *play* are the music's again. Without OCP, the skill's own
+*play* intent does the same.
 
 ## Saved as you go
 

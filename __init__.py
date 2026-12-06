@@ -31,18 +31,22 @@ from pathlib import Path
 from ovos_bus_client.message import Message
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
-from ovos_workshop.decorators import intent_handler
-from ovos_workshop.skills import OVOSSkill
+from ovos_utils.ocp import MediaEntry, MediaType, PlaybackType, PlayerState, Playlist
+from ovos_workshop.decorators import intent_handler, ocp_featured_media, ocp_search
+from ovos_workshop.skills.common_play import OVOSCommonPlaybackSkill
 
 from .engine import Engine, nest, normalize
 from .library import Library
 from .picture import compose, data_url
 
 BUS = "ovos.adventure."
+ICON = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
 DEFAULTS = {"music": True, "music_volume": 30, "pictures": True}
 
 
-class AdventureSkill(OVOSSkill):
+class AdventureSkill(OVOSCommonPlaybackSkill):
+    """A common play skill too: OCP takes every "play ...", so "play the sunken
+    ship" comes here through OCP's search, as a game (MediaType.GAME)."""
 
     @classproperty
     def runtime_requirements(self):
@@ -56,7 +60,11 @@ class AdventureSkill(OVOSSkill):
         self.playing = None            # (adventure, engine) while a game is on
         self._music = None             # what the band plays now
         self._lock = threading.Lock()
-        super().__init__(*args, **kwargs)
+        kwargs.setdefault("supported_media", list(MediaType))   # OCP may not know it is a game
+        kwargs.setdefault("skill_voc_filename", "adventure_skill")
+        kwargs.setdefault("skill_icon", ICON)
+        super().__init__(*args, playback_handler=self._ocp_play, pause_handler=self._ocp_pause,
+                         resume_handler=self._ocp_resume, **kwargs)
 
     def initialize(self):
         self.library.discover()
@@ -70,6 +78,7 @@ class AdventureSkill(OVOSSkill):
         # skills that register an adventure over the bus do it when asked too,
         # so a restart of this skill finds them again
         self.bus.emit(Message(BUS + "discover"))
+        self._ocp_keywords()
 
     # -- settings and texts --------------------------------------------------
 
@@ -92,6 +101,7 @@ class AdventureSkill(OVOSSkill):
     def handle_register(self, message):
         try:
             adventure_id = self.library.register(message.data)
+            self._ocp_keywords()
             self.bus.emit(message.response({"id": adventure_id}))
         except ValueError as e:
             self.bus.emit(message.response({"error": str(e)}))
@@ -157,9 +167,16 @@ class AdventureSkill(OVOSSkill):
             return
         adventure = self._find(message.data.get("adventure") or message.data.get("utterance", ""))
         if adventure is None:
-            self.speak(self._say("which", list=self._join([a.title for a in adventures])))
-            return
+            adventure = self._ask_which(adventures)
+            if adventure is None:
+                return
         self.start(adventure, fresh=self._match(message.data.get("utterance", ""), "restart"))
+
+    def _ask_which(self, adventures):
+        """"Which adventure? I have ..." - and the answer picks it."""
+        answer = self.get_response(self._say("which", list=self._join([a.title for a in adventures])),
+                                   num_retries=0)
+        return self._find(answer) if answer else None
 
     @intent_handler("list.intent")
     def handle_list(self, message):
@@ -168,6 +185,88 @@ class AdventureSkill(OVOSSkill):
             self.speak(self._say("no_adventures"))
             return
         self.speak(self._say("list", list=self._join([a.title for a in adventures])))
+
+    # -- OCP: "play ..." -------------------------------------------------------------------
+
+    def _ocp_keywords(self):
+        """Adventure names as OCP game names, so OCP knows "play the dragon's egg" is a game."""
+        try:
+            names = sorted({n for a in self.library.all(self.lang) for n in [a.title, *a.names()] if n})
+            if names:
+                self.register_ocp_keyword(MediaType.GAME, "game_name", names)
+        except Exception as e:                      # an older OCP, or none
+            self.log.debug(f"no OCP keywords: {e}")
+
+    def _entry(self, adventure, confidence):
+        return MediaEntry(uri=f"adventure:{adventure.id if adventure else ''}",
+                          title=adventure.title if adventure else self.skill_aliases[0],
+                          image=ICON, skill_icon=ICON, playback=PlaybackType.SKILL,
+                          media_type=MediaType.GAME, match_confidence=confidence)
+
+    @ocp_search()
+    def search_adventures(self, phrase, media_type=MediaType.GENERIC):
+        """"play the sunken ship" -> that adventure; "play an adventure" -> the skill asks which."""
+        adventures = self.library.all(self.lang)
+        if not adventures:
+            return []
+        said = normalize(phrase)
+        game = media_type in (MediaType.GAME, MediaType.GENERIC)
+        best, length = None, 0
+        for a in adventures:
+            for name in [a.title, *a.names()]:
+                n = normalize(name)
+                if n and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", said) and len(n) > length:
+                    best, length = a, len(n)
+        if best:
+            whole = length >= len(said) - 4             # the name and at most an article
+            return [self._entry(best, (100 if whole else 90) if game else (80 if whole else 0))]
+        if game and self.voc_match(phrase, "adventure_words"):
+            only = adventures[0] if len(adventures) == 1 else None
+            return [self._entry(only, 75)]
+        return []
+
+    @ocp_featured_media()
+    def featured_adventures(self):
+        """All adventures, for OCP's menu on the screen."""
+        playlist = Playlist(title=self.skill_aliases[0], image=ICON, skill_icon=ICON,
+                            playback=PlaybackType.SKILL, media_type=MediaType.GAME, match_confidence=100)
+        for a in self.library.all(self.lang):
+            playlist.add_entry(self._entry(a, 100))
+        return playlist
+
+    def _ocp_play(self, message=None):
+        data = message.data if message else {}
+        uri = data.get("uri") or (data.get("media") or {}).get("uri") or ""
+        adventure_id = uri.split(":", 1)[1] if uri.startswith("adventure:") else ""
+        adventure = self.library.get(adventure_id, self.lang) if adventure_id else None
+        if adventure is None and self._current_query:
+            adventure = self._find(self._current_query)
+        if adventure is None:
+            adventures = self.library.all(self.lang)
+            adventure = self._ask_which(adventures) if adventures else None
+        if adventure is None:
+            self._ocp_stopped()
+            return
+        self.start(adventure)
+
+    def _ocp_pause(self, message=None):
+        self._save()
+        self._stop_music()
+        return True
+
+    def _ocp_resume(self, message=None):
+        if self.playing:
+            self._music = None
+            self._play_music()
+            self.speak(self.playing[1].describe(), expect_response=True)
+        return True
+
+    def _ocp_stopped(self):
+        """Tell OCP the game is over, so "next", "pause" and "play" are its own again."""
+        playing = getattr(self, "_playing", None)
+        if playing is not None and playing.is_set():
+            playing.clear()
+            self.bus.emit(Message("ovos.common_play.player.state", {"state": PlayerState.STOPPED}))
 
     def start(self, adventure, fresh=False):
         saved = None if fresh else (self._load_game(adventure.id) or self._synced_game(adventure.id))
@@ -225,6 +324,7 @@ class AdventureSkill(OVOSSkill):
             self._forget_save(adventure.id)
             self.speak(answer + " " + self._say("won", moves=engine.g["moves"]))
             self.playing = None
+            self._ocp_stopped()
             return
         self._save()
         self._show()
@@ -236,6 +336,7 @@ class AdventureSkill(OVOSSkill):
     def end(self):
         self.playing = None
         self._stop_music()
+        self._ocp_stopped()
         try:
             self.gui.release()
         except Exception:

@@ -22,10 +22,35 @@ def test_play_the_only_adventure(skill):
 
 def test_which_when_there_are_more(skill):
     skill.library.register({"id": "other", "adventure": MINI, "texts": {"en-US": dict(MINI_TEXTS["en-US"], title="The other house", names=[])}})
+    asked = []
+    skill.get_response = lambda text, **k: asked.append(text) or "the little house"
     skill.handle_play(say("let's play an adventure"))
-    assert skill.said[-1] == "Which adventure? I have The little house and The other house."
-    skill.handle_play(say("play the little house", adventure="the little house"))
-    assert skill.playing[0].id == "mini"
+    assert asked == ["Which adventure? I have The little house and The other house."]
+    assert skill.playing[0].id == "mini"                                      # the answer picked it
+    skill.end()
+    skill.handle_play(say("play the other house", adventure="the other house"))
+    assert skill.playing[0].id == "other"
+
+
+def test_ocp_finds_the_adventure(skill):
+    """OCP takes every "play ...": the skill answers its search as a game."""
+    from ovos_utils.ocp import MediaType, PlaybackType
+    found = skill.search_adventures("the little house", MediaType.GAME)
+    assert len(found) == 1 and found[0].uri == "adventure:mini" and found[0].match_confidence == 100
+    assert found[0].playback == PlaybackType.SKILL and found[0].media_type == MediaType.GAME
+    assert skill.search_adventures("little house", MediaType.MUSIC)[0].match_confidence == 80
+    assert skill.search_adventures("an adventure", MediaType.GAME)[0].uri == "adventure:mini"   # the only one
+    assert skill.search_adventures("an adventure", MediaType.MUSIC) == []
+    assert skill.search_adventures("bohemian rhapsody", MediaType.GAME) == []
+    assert [e.uri for e in skill.featured_adventures()] == ["adventure:mini"]
+
+
+def test_ocp_starts_and_is_told_when_it_is_over(skill):
+    skill.bus.emit(Message(f"ovos.common_play.{skill.skill_id}.play", {"uri": "adventure:mini"}))
+    assert skill.playing and skill.playing[0].id == "mini"
+    turn(skill, "stop playing")
+    assert skill.playing is None
+    assert sent(skill, "ovos.common_play.player.state")[-1].data["state"] == 0     # PlayerState.STOPPED
 
 
 def test_a_whole_game_by_voice(skill):
