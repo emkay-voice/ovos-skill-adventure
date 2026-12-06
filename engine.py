@@ -255,6 +255,8 @@ class Engine:
         for rule in self.a.actions:
             if rule.get(verb) is None or (rule.get(verb) not in (item, "*")):
                 continue
+            if rule.get(verb) == "*" and item is None:     # "any thing" is a thing, not none
+                continue
             if "on" in rule and rule["on"] not in (target, "*"):
                 continue
             if "on" not in rule and verb == "use" and target and rule.get("only_alone"):
