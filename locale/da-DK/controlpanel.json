@@ -13,5 +13,9 @@
  "adventure.pictures": "Vis billeder",
  "adventure.music": "Musik fra jambandet",
  "adventure.music_volume": "Musikkens lydstyrke",
- "adventure.music_hint": "Spillet af ovos-skill-jamband; uden den er eventyrene stille."
+ "adventure.music_hint": "Spillet af ovos-skill-jamband; uden den er eventyrene stille.",
+ "adventure.layout": "Skærmens layout",
+ "adventure.layout_auto": "Som skærmen står",
+ "adventure.layout_portrait": "Stående (portræt)",
+ "adventure.layout_landscape": "Liggende (landskab)"
 }

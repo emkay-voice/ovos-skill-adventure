@@ -13,5 +13,9 @@
  "adventure.pictures": "Erakutsi irudiak",
  "adventure.music": "Bandaren musika",
  "adventure.music_volume": "Musikaren bolumena",
- "adventure.music_hint": "ovos-skill-jamband-ek jotzen du; hura gabe abenturak isilik daude."
+ "adventure.music_hint": "ovos-skill-jamband-ek jotzen du; hura gabe abenturak isilik daude.",
+ "adventure.layout": "Pantailaren diseinua",
+ "adventure.layout_auto": "Pantaila dagoen bezala",
+ "adventure.layout_portrait": "Zutik (bertikala)",
+ "adventure.layout_landscape": "Etzanda (horizontala)"
 }

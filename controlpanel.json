@@ -70,6 +70,26 @@
      "min": 5,
      "max": 100,
      "step": 5
+    },
+    {
+     "name": "layout",
+     "label": "adventure.layout",
+     "type": "select",
+     "default": "auto",
+     "options": [
+      {
+       "value": "auto",
+       "label": "adventure.layout_auto"
+      },
+      {
+       "value": "portrait",
+       "label": "adventure.layout_portrait"
+      },
+      {
+       "value": "landscape",
+       "label": "adventure.layout_landscape"
+      }
+     ]
     }
    ]
   }

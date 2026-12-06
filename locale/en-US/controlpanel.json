@@ -13,5 +13,9 @@
  "adventure.pictures": "Show pictures",
  "adventure.music": "Music from the jam band",
  "adventure.music_volume": "Music volume",
- "adventure.music_hint": "Played by ovos-skill-jamband; without it the adventures are quiet."
+ "adventure.music_hint": "Played by ovos-skill-jamband; without it the adventures are quiet.",
+ "adventure.layout": "Screen layout",
+ "adventure.layout_auto": "As the screen stands",
+ "adventure.layout_portrait": "Standing (portrait)",
+ "adventure.layout_landscape": "Lying (landscape)"
 }

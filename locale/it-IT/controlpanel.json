@@ -13,5 +13,9 @@
  "adventure.pictures": "Mostra immagini",
  "adventure.music": "Musica della band",
  "adventure.music_volume": "Volume della musica",
- "adventure.music_hint": "Suonata da ovos-skill-jamband; senza, le avventure sono silenziose."
+ "adventure.music_hint": "Suonata da ovos-skill-jamband; senza, le avventure sono silenziose.",
+ "adventure.layout": "Disposizione dello schermo",
+ "adventure.layout_auto": "Come sta lo schermo",
+ "adventure.layout_portrait": "In verticale (ritratto)",
+ "adventure.layout_landscape": "In orizzontale (paesaggio)"
 }

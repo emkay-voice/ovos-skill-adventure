@@ -13,5 +13,9 @@
  "adventure.pictures": "Bilder zeigen",
  "adventure.music": "Musik von der Jamband",
  "adventure.music_volume": "Musiklautstärke",
- "adventure.music_hint": "Gespielt von ovos-skill-jamband; ohne sie sind die Abenteuer still."
+ "adventure.music_hint": "Gespielt von ovos-skill-jamband; ohne sie sind die Abenteuer still.",
+ "adventure.layout": "Bildschirm",
+ "adventure.layout_auto": "Wie der Bildschirm steht",
+ "adventure.layout_portrait": "Hochkant (Hochformat)",
+ "adventure.layout_landscape": "Quer (Querformat)"
 }

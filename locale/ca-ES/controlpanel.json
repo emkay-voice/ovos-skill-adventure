@@ -13,5 +13,9 @@
  "adventure.pictures": "Mostra imatges",
  "adventure.music": "Música de la banda",
  "adventure.music_volume": "Volum de la música",
- "adventure.music_hint": "La toca ovos-skill-jamband; sense ella, les aventures són silencioses."
+ "adventure.music_hint": "La toca ovos-skill-jamband; sense ella, les aventures són silencioses.",
+ "adventure.layout": "Disposició de la pantalla",
+ "adventure.layout_auto": "Segons com estigui la pantalla",
+ "adventure.layout_portrait": "Dreta (vertical)",
+ "adventure.layout_landscape": "Ajaguda (horitzontal)"
 }

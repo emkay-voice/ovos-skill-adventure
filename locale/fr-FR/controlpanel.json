@@ -13,5 +13,9 @@
  "adventure.pictures": "Afficher les images",
  "adventure.music": "Musique du groupe",
  "adventure.music_volume": "Volume de la musique",
- "adventure.music_hint": "Jouée par ovos-skill-jamband ; sans lui, les aventures sont silencieuses."
+ "adventure.music_hint": "Jouée par ovos-skill-jamband ; sans lui, les aventures sont silencieuses.",
+ "adventure.layout": "Disposition de l'écran",
+ "adventure.layout_auto": "Selon l'écran",
+ "adventure.layout_portrait": "Debout (portrait)",
+ "adventure.layout_landscape": "Couché (paysage)"
 }

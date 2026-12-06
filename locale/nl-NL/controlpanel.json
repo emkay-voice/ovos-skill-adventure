@@ -13,5 +13,9 @@
  "adventure.pictures": "Plaatjes tonen",
  "adventure.music": "Muziek van de jamband",
  "adventure.music_volume": "Muziekvolume",
- "adventure.music_hint": "Gespeeld door ovos-skill-jamband; zonder is het stil."
+ "adventure.music_hint": "Gespeeld door ovos-skill-jamband; zonder is het stil.",
+ "adventure.layout": "Schermindeling",
+ "adventure.layout_auto": "Zoals het scherm staat",
+ "adventure.layout_portrait": "Staand (portret)",
+ "adventure.layout_landscape": "Liggend (landschap)"
 }

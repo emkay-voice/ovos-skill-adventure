@@ -13,5 +13,9 @@
  "adventure.pictures": "Amosar imaxes",
  "adventure.music": "Música da banda",
  "adventure.music_volume": "Volume da música",
- "adventure.music_hint": "Tócaa ovos-skill-jamband; sen ela, as aventuras son silenciosas."
+ "adventure.music_hint": "Tócaa ovos-skill-jamband; sen ela, as aventuras son silenciosas.",
+ "adventure.layout": "Disposición da pantalla",
+ "adventure.layout_auto": "Segundo estea a pantalla",
+ "adventure.layout_portrait": "De pé (vertical)",
+ "adventure.layout_landscape": "Deitada (horizontal)"
 }

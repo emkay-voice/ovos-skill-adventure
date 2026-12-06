@@ -13,5 +13,9 @@
  "adventure.pictures": "Mostrar imagens",
  "adventure.music": "Música da banda",
  "adventure.music_volume": "Volume da música",
- "adventure.music_hint": "Tocada pelo ovos-skill-jamband; sem ele, as aventuras ficam em silêncio."
+ "adventure.music_hint": "Tocada pelo ovos-skill-jamband; sem ele, as aventuras ficam em silêncio.",
+ "adventure.layout": "Disposição do ecrã",
+ "adventure.layout_auto": "Como o ecrã estiver",
+ "adventure.layout_portrait": "Ao alto (retrato)",
+ "adventure.layout_landscape": "Deitado (paisagem)"
 }
