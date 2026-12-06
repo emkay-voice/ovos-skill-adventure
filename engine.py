@@ -187,7 +187,8 @@ class Engine:
             for n in texts.get("names", []) + [room.get("name", "")] + room.get("names", []):
                 if n:
                     out.append((normalize(n), "exit", exit_id))
-        return sorted({x for x in out if x[0]}, key=lambda x: -len(x[0]))
+        # longest first; a thing before an exit of the same name - always in the same order
+        return sorted({x for x in out if x[0]}, key=lambda x: (-len(x[0]), x[1] != "item", x[2], x[0]))
 
     def _mentioned(self, said):
         """The things and exits named in what was said, in the order said."""
