@@ -4,3 +4,11 @@ jouons à une aventure
 continue {adventure}
 continue l'aventure
 je veux jouer à une aventure
+(joue à|lance) aventure {adventure}
+(joue à|lance) {adventure} aventure
+(joue à|lance) aventures {adventure}
+(joue à|lance) {adventure} aventures
+(joue à|lance) jeu {adventure}
+(joue à|lance) {adventure} jeu
+(joue à|lance) jeux {adventure}
+(joue à|lance) {adventure} jeux

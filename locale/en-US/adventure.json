@@ -99,5 +99,7 @@
  "say.score": "You have {points} of {max} points.",
  "say.no_score": "This adventure doesn't count points.",
  "say.lives_left": "You have {left} chances left.",
- "say.lost": "Game over. Say play {title} to try again from the start."
+ "say.lost": "Game over. Say play {title} to try again from the start.",
+ "say.hud_carrying": "You carry",
+ "say.hud_ways": "Ways out"
 }

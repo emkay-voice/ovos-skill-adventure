@@ -88,5 +88,7 @@
  "say.score": "Du hast {points} von {max} Punkten.",
  "say.no_score": "Dieses Abenteuer zählt keine Punkte.",
  "say.lives_left": "Du hast noch {left} Versuche.",
- "say.lost": "Das Spiel ist aus. Sag spiele {title}, um es von vorn zu versuchen."
+ "say.lost": "Das Spiel ist aus. Sag spiele {title}, um es von vorn zu versuchen.",
+ "say.hud_carrying": "Du trägst",
+ "say.hud_ways": "Wege hinaus"
 }

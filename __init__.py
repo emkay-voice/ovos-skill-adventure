@@ -51,7 +51,7 @@ def spoken(text):
     return _EMKAY.sub("emkay", normalize(text))
 
 
-DEFAULTS = {"music": True, "music_volume": 30, "pictures": True}
+DEFAULTS = {"music": True, "music_volume": 30, "pictures": True, "layout": "auto"}
 
 
 class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
@@ -69,6 +69,7 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
         self.library = Library()
         self.playing = None            # (adventure, engine) while a game is on
         self._music = None             # what the band plays now
+        self._orientation = None       # "portrait" or "landscape", as the screen says
         self._lock = threading.Lock()
         kwargs.setdefault("supported_media", list(MediaType))   # OCP may not know it is a game
         kwargs.setdefault("skill_voc_filename", "adventure_skill")
@@ -77,6 +78,8 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
                          resume_handler=self._ocp_resume, **kwargs)
 
     def initialize(self):
+        self.add_event("ovos.phal.sensor", self.handle_sensor)
+        threading.Thread(target=self._ask_orientation, daemon=True).start()
         self.add_event(f"{self.skill_id}.turn", self.handle_turn)
         self.library.discover()
         for msg_type, handler in (("register", self.handle_register),
@@ -90,6 +93,32 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
         # so a restart of this skill finds them again
         self.bus.emit(Message(BUS + "discover"))
         self._ocp_keywords()
+
+    # -- the screen: standing or lying -----------------------------------------
+
+    def _ask_orientation(self):
+        """Emkay's browser tells which way the screen stands (ovos-phal-plugin-browser)."""
+        answer = self.bus.wait_for_response(
+            Message("ovos.phal.sensor.get", {"sensor_ids": ["screen_orientation"]}),
+            "ovos.phal.sensor.get.response", timeout=3)
+        reading = ((answer.data.get("sensors") or {}).get("screen_orientation") or {}) if answer else {}
+        if reading.get("state") in ("portrait", "landscape"):
+            self._orientation = reading["state"]
+
+    def handle_sensor(self, message):
+        data = message.data or {}
+        if data.get("sensor_id") == "screen_orientation" and data.get("state") in ("portrait", "landscape"):
+            changed = data["state"] != self._orientation
+            self._orientation = data["state"]
+            if changed and self.playing:
+                self._show()
+
+    def _portrait(self):
+        """A standing screen: set so, or (auto) the screen says it stands."""
+        layout = self._setting("layout")
+        if layout in ("portrait", "landscape"):
+            return layout == "portrait"
+        return self._orientation == "portrait"
 
     # -- settings and texts --------------------------------------------------
 
@@ -222,20 +251,33 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
             return []
         said = spoken(phrase)
         game = media_type in (MediaType.GAME, MediaType.GENERIC)
-        best, length, words = None, 0, 0
+        best, length, words, spoken_name = None, 0, 0, ""
         for a in adventures:
             for name in [a.title, *a.names()]:
                 n = spoken(name)
                 if n and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", said) and len(n) > length:
-                    best, length, words = a, len(n), len(n.split())
+                    best, length, words, spoken_name = a, len(n), len(n.split()), n
+        game_words = self._game_words()
         if best:
-            whole = length >= len(said) - 4             # the name and at most an article
+            # the name, and at most an article or a word like "the game" ("play the game the sunken ship")
+            rest = re.sub(rf"(?<!\w){re.escape(spoken_name)}(?!\w)", " ", said).split()
+            whole = length >= len(said) - 4 or all(w in game_words or len(w) <= 3 for w in rest)
+            if any(w in game_words for w in rest):
+                return [self._entry(best, 100)]     # said it is a game: then it is, whatever OCP guessed
             # OCP may take "play the dragon's egg" for music or a film: a whole adventure name still wins
             return [self._entry(best, (100 if whole else 90) if game else (80 if whole else 60 if words > 1 else 0))]
         if game and self.voc_match(phrase, "adventure_words"):
             only = adventures[0] if len(adventures) == 1 else None
             return [self._entry(only, 75)]
         return []
+
+    def _game_words(self):
+        """The words that say it is a game ("the game", "the adventure"), one by one."""
+        try:
+            lines = self.voc_list("adventure_words")
+        except Exception:
+            lines = []
+        return {w for line in lines for w in normalize(line).split()}
 
     @ocp_featured_media()
     def featured_adventures(self):
@@ -399,7 +441,8 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
         if not self.playing or not self._setting("pictures"):
             return
         adventure, engine = self.playing
-        self.gui["image"] = data_url(compose(adventure, engine, adventure.title))
+        self.gui["image"] = data_url(compose(adventure, engine, adventure.title,
+                                             portrait=self._portrait(), words=self._words()))
         self.gui["title"] = adventure.title
         self.gui["caption"] = adventure.text("rooms", engine.g["room"], "name").capitalize()
         self.gui["fill"] = "PreserveAspectFit"

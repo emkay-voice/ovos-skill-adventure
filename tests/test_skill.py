@@ -190,3 +190,26 @@ def test_stop_stops_the_game(skill):
     skill.bus.emit(Message(f"{skill.skill_id}.stop", {}))
     assert not skill.playing and not skill.can_stop()
     assert "Say play" in skill.said[-1] or "Say continue" in skill.said[-1]
+
+
+def test_a_standing_screen(skill):
+    """Emkay's screen stands: the room in the full width, and what you carry big, with names."""
+    import base64
+    skill.handle_play(say("play the little house"))
+    turn(skill, "take the lamp")
+    svg = lambda: base64.b64decode(skill.gui["image"].split(",")[1]).decode()
+    assert 'viewBox="0 0 800 500"' in svg()
+    skill.bus.emit(Message("ovos.phal.sensor", {"sensor_id": "screen_orientation", "state": "portrait"}))
+    assert 'viewBox="0 0 480 960"' in svg() and "The hall" in svg() and ">Lamp<" in svg()
+    assert "YOU CARRY" in svg() and "WAYS OUT" in svg()
+    skill.settings["layout"] = "landscape"
+    skill._show()
+    assert 'viewBox="0 0 800 500"' in svg()
+
+
+def test_say_it_is_a_game(skill):
+    """ "play the game the sunken ship": OCP may have thought it was music, but a game it is."""
+    from ovos_utils.ocp import MediaType
+    assert skill.search_adventures("the game the little house", MediaType.MUSIC)[0].match_confidence == 100
+    assert skill.search_adventures("the little house adventure", MediaType.MOVIE)[0].match_confidence == 100
+    assert skill.search_adventures("the little house", MediaType.MUSIC)[0].match_confidence == 80

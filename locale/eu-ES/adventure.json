@@ -82,5 +82,7 @@
  "say.score": "{points} puntu dituzu, {max}etik.",
  "say.no_score": "Abentura honek ez ditu puntuak zenbatzen.",
  "say.lives_left": "{left} aukera geratzen zaizkizu.",
- "say.lost": "Jokoa amaitu da. Esan jokatu {title} hasieratik berriro saiatzeko."
+ "say.lost": "Jokoa amaitu da. Esan jokatu {title} hasieratik berriro saiatzeko.",
+ "say.hud_carrying": "Daramazu",
+ "say.hud_ways": "Irteerak"
 }

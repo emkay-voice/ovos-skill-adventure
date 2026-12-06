@@ -4,3 +4,11 @@ juguemos a una aventura
 continúa {adventure}
 continúa la aventura
 quiero jugar a una aventura
+(juega a|empieza) aventura {adventure}
+(juega a|empieza) {adventure} aventura
+(juega a|empieza) aventuras {adventure}
+(juega a|empieza) {adventure} aventuras
+(juega a|empieza) juego {adventure}
+(juega a|empieza) {adventure} juego
+(juega a|empieza) juegos {adventure}
+(juega a|empieza) {adventure} juegos

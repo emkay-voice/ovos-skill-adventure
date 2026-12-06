@@ -85,5 +85,7 @@
  "say.score": "Je hebt {points} van de {max} punten.",
  "say.no_score": "Dit avontuur telt geen punten.",
  "say.lives_left": "Je hebt nog {left} kansen.",
- "say.lost": "Het spel is afgelopen. Zeg speel {title} om het opnieuw te proberen."
+ "say.lost": "Het spel is afgelopen. Zeg speel {title} om het opnieuw te proberen.",
+ "say.hud_carrying": "Je draagt",
+ "say.hud_ways": "Uitgangen"
 }

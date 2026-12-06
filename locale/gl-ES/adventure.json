@@ -86,5 +86,7 @@
  "say.score": "Tes {points} de {max} puntos.",
  "say.no_score": "Esta aventura non conta puntos.",
  "say.lives_left": "Quédanche {left} oportunidades.",
- "say.lost": "Acabou a partida. Di xoga a {title} para comezar de novo."
+ "say.lost": "Acabou a partida. Di xoga a {title} para comezar de novo.",
+ "say.hud_carrying": "Levas",
+ "say.hud_ways": "Saídas"
 }

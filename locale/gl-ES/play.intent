@@ -4,3 +4,11 @@ xoguemos a unha aventura
 continúa {adventure}
 continúa a aventura
 quero xogar a unha aventura
+(xoga a|comeza) aventura {adventure}
+(xoga a|comeza) {adventure} aventura
+(xoga a|comeza) aventuras {adventure}
+(xoga a|comeza) {adventure} aventuras
+(xoga a|comeza) xogo {adventure}
+(xoga a|comeza) {adventure} xogo
+(xoga a|comeza) xogos {adventure}
+(xoga a|comeza) {adventure} xogos

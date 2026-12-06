@@ -87,5 +87,7 @@
  "say.score": "Tens {points} de {max} punts.",
  "say.no_score": "Aquesta aventura no compta punts.",
  "say.lives_left": "Et queden {left} oportunitats.",
- "say.lost": "La partida s'ha acabat. Digues juga a {title} per començar de nou."
+ "say.lost": "La partida s'ha acabat. Digues juga a {title} per començar de nou.",
+ "say.hud_carrying": "Portes",
+ "say.hud_ways": "Sortides"
 }

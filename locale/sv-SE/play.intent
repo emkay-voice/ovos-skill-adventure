@@ -4,3 +4,11 @@ nu spelar vi ett äventyr
 fortsätt {adventure}
 fortsätt äventyret
 jag vill spela ett äventyr
+(spela|starta) äventyr {adventure}
+(spela|starta) {adventure} äventyr
+(spela|starta) äventyret {adventure}
+(spela|starta) {adventure} äventyret
+(spela|starta) spel {adventure}
+(spela|starta) {adventure} spel
+(spela|starta) spelet {adventure}
+(spela|starta) {adventure} spelet

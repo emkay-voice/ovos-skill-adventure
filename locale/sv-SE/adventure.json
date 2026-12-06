@@ -86,5 +86,7 @@
  "say.score": "Du har {points} av {max} poäng.",
  "say.no_score": "Det här äventyret räknar inte poäng.",
  "say.lives_left": "Du har {left} chanser kvar.",
- "say.lost": "Spelet är slut. Säg spela {title} för att försöka igen från början."
+ "say.lost": "Spelet är slut. Säg spela {title} för att försöka igen från början.",
+ "say.hud_carrying": "Du har",
+ "say.hud_ways": "Vägar ut"
 }

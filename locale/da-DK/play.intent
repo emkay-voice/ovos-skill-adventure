@@ -6,3 +6,11 @@ fortsæt {adventure}
 fortsæt eventyret
 start {adventure} forfra
 jeg vil spille et eventyr
+(spil|start) eventyr {adventure}
+(spil|start) {adventure} eventyr
+(spil|start) eventyret {adventure}
+(spil|start) {adventure} eventyret
+(spil|start) spil {adventure}
+(spil|start) {adventure} spil
+(spil|start) spillet {adventure}
+(spil|start) {adventure} spillet

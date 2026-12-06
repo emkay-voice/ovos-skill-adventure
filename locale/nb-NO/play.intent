@@ -4,3 +4,11 @@ la oss spille et eventyr
 fortsett {adventure}
 fortsett eventyret
 jeg vil spille et eventyr
+(spill|start) eventyr {adventure}
+(spill|start) {adventure} eventyr
+(spill|start) eventyret {adventure}
+(spill|start) {adventure} eventyret
+(spill|start) spill {adventure}
+(spill|start) {adventure} spill
+(spill|start) spillet {adventure}
+(spill|start) {adventure} spillet

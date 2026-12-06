@@ -6,3 +6,11 @@ let's play {adventure}
 (continue|resume) the adventure
 start {adventure} over
 i want to play an adventure
+(play|start) adventure {adventure}
+(play|start) {adventure} adventure
+(play|start) adventures {adventure}
+(play|start) {adventure} adventures
+(play|start) game {adventure}
+(play|start) {adventure} game
+(play|start) games {adventure}
+(play|start) {adventure} games

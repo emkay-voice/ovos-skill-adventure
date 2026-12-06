@@ -101,5 +101,7 @@
  "say.score": "Du har {points} af {max} point.",
  "say.no_score": "Det her eventyr tæller ikke point.",
  "say.lives_left": "Du har {left} chancer tilbage.",
- "say.lost": "Spillet er slut. Sig spil {title} for at prøve igen fra begyndelsen."
+ "say.lost": "Spillet er slut. Sig spil {title} for at prøve igen fra begyndelsen.",
+ "say.hud_carrying": "Du har",
+ "say.hud_ways": "Veje ud"
 }

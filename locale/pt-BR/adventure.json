@@ -97,5 +97,7 @@
  "say.score": "Você tem {points} de {max} pontos.",
  "say.no_score": "Esta aventura não conta pontos.",
  "say.lives_left": "Você ainda tem {left} chances.",
- "say.lost": "Fim de jogo. Diga jogar {title} para tentar de novo desde o começo."
+ "say.lost": "Fim de jogo. Diga jogar {title} para tentar de novo desde o começo.",
+ "say.hud_carrying": "Você leva",
+ "say.hud_ways": "Saídas"
 }

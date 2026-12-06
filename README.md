@@ -35,7 +35,10 @@ skill too: when OCP searches for "the sunken ship", the skill answers with the a
 the skill asks which one. The adventures are in OCP's menu on the screen too, and when a game ends,
 OCP is told, so *pause*, *next* and *play* are the music's again. Without OCP, the skill's own
 *play* intent does the same. Speech to text may write *Emkay* as *M.K.*, *em kay* or *emkai*; the
-skill reads them all as Emkay, so *play Emkay in space* finds its adventure anyway.
+skill reads them all as Emkay, so *play Emkay in space* finds its adventure anyway. And if OCP
+takes a name for music, say that it is a game: *play the game the sunken ship* or *play the sunken
+ship adventure* ("spil spillet det sunkne skib", "spil eventyret det sunkne skib") – then the
+adventure wins whatever OCP guessed.
 
 ## Saved as you go
 
@@ -52,6 +55,15 @@ light is seen.
 The music comes from [the jam band](https://github.com/emkay-voice/ovos-skill-jamband) as quiet
 background music, and each adventure picks its own style and tempo; when you win it changes. No jam
 band, no music: the adventures work without it.
+
+## On a standing screen
+
+On a standing screen – Emkay on a phone – the picture stands too: the adventure and the room's name
+on top, the room in the full width, then what you carry, big and with names, and the ways out.
+Emkay's browser tells the skill which way the screen stands, and when you turn the phone, the
+picture turns with it. The **Layout** setting can also be set to `portrait` or `landscape`.
+
+<img src='screenshot-portrait.png' alt='An adventure on a standing screen' height='400'/>
 
 ## Make your own adventure
 
@@ -71,6 +83,7 @@ start one on the device, start over, stop – and:
 
 - **Show pictures** – on.
 - **Music from the jam band** – on, at **30 %** (the adventure's own volume; 60 % is twice as loud).
+- **Layout** – `auto` (as the screen stands), `portrait` or `landscape`.
 
 ## For developers
 

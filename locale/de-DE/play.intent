@@ -4,3 +4,11 @@ lass uns ein abenteuer spielen
 mach mit {adventure} weiter
 setze das abenteuer fort
 ich will ein abenteuer spielen
+(spiel|starte) abenteuer {adventure}
+(spiel|starte) {adventure} abenteuer
+(spiel|starte) textabenteuer {adventure}
+(spiel|starte) {adventure} textabenteuer
+(spiel|starte) spiel {adventure}
+(spiel|starte) {adventure} spiel
+(spiel|starte) spiele {adventure}
+(spiel|starte) {adventure} spiele

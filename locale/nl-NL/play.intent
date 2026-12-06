@@ -4,3 +4,11 @@ laten we een avontuur spelen
 ga verder met {adventure}
 ga verder met het avontuur
 ik wil een avontuur spelen
+(speel|start) avontuur {adventure}
+(speel|start) {adventure} avontuur
+(speel|start) avonturen {adventure}
+(speel|start) {adventure} avonturen
+(speel|start) tekstavontuur {adventure}
+(speel|start) {adventure} tekstavontuur
+(speel|start) spel {adventure}
+(speel|start) {adventure} spel
