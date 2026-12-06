@@ -74,6 +74,8 @@ class Library:
         self.found = {}                       # id -> {"id", "adventure", "texts", "pictures", "from"}
 
     def discover(self):
+        import importlib
+        importlib.invalidate_caches()        # a plugin installed since the last look
         try:
             eps = entry_points(group=GROUP)
         except TypeError:                    # Python < 3.10

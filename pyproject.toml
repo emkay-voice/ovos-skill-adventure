@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-adventure"
-version = "0.1.0a8"
+version = "0.1.0a9"
 description = "Voice adventures: explore, pick things up and solve puzzles by voice, with pictures and music. Adventures are plugins. Made for Emkay, works on any OpenVoiceOS."
 readme = "README.md"
 license = {text = "Apache-2.0"}

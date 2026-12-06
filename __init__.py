@@ -92,6 +92,8 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
         # skills that register an adventure over the bus do it when asked too,
         # so a restart of this skill finds them again
         self.bus.emit(Message(BUS + "discover"))
+        # an adventure installed from the store or the control panel: found at once, no restart
+        self.add_event("ovos.pip.install.complete", self.handle_installed)
         self._ocp_keywords()
 
     # -- the screen: standing or lying -----------------------------------------
@@ -145,6 +147,10 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
             self.bus.emit(message.response({"id": adventure_id}))
         except ValueError as e:
             self.bus.emit(message.response({"error": str(e)}))
+
+    def handle_installed(self, message=None):
+        self.library.discover()
+        self._ocp_keywords()
 
     def handle_unregister(self, message):
         self.bus.emit(message.response({"removed": self.library.unregister(message.data.get("id"))}))

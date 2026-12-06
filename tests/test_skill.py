@@ -213,3 +213,11 @@ def test_say_it_is_a_game(skill):
     assert skill.search_adventures("the game the little house", MediaType.MUSIC)[0].match_confidence == 100
     assert skill.search_adventures("the little house adventure", MediaType.MOVIE)[0].match_confidence == 100
     assert skill.search_adventures("the little house", MediaType.MUSIC)[0].match_confidence == 80
+
+
+def test_an_installed_adventure_is_found_at_once(skill):
+    """Installed from the store or the control panel: the skill looks again, no restart."""
+    looked = []
+    skill.library.discover = lambda: looked.append(True)
+    skill.bus.emit(Message("ovos.pip.install.complete", {"packages": ["ovos-adventure-plugin-night-watch"]}))
+    assert looked == [True]
