@@ -23,8 +23,8 @@ Forslund's Underwater Adventure.
 "hjælp", "hold op med at spille"                                        (Danish)
 ```
 
-While you play, everything you say goes to the game – until you say *stop playing*, or a few minutes
-pass in silence. **Help** gives a hint for the problem you are stuck on: a small one first, then a
+While you play, everything you say goes to the game first – before any other skill's intents –
+until you say *stop* or *stop playing* (the game is saved), or a few minutes pass in silence. **Help** gives a hint for the problem you are stuck on: a small one first, then a
 bigger one, and at last the answer.
 
 ## "Play ..." and OCP
@@ -34,7 +34,8 @@ skill too: when OCP searches for "the sunken ship", the skill answers with the a
 (`MediaType.GAME`), and OCP hands it over. *Play an adventure* (or *play a game*) without a name, and
 the skill asks which one. The adventures are in OCP's menu on the screen too, and when a game ends,
 OCP is told, so *pause*, *next* and *play* are the music's again. Without OCP, the skill's own
-*play* intent does the same.
+*play* intent does the same. Speech to text may write *Emkay* as *M.K.*, *em kay* or *emkai*; the
+skill reads them all as Emkay, so *play Emkay in space* finds its adventure anyway.
 
 ## Saved as you go
 

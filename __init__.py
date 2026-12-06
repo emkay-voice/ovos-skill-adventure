@@ -34,6 +34,7 @@ from ovos_utils.process_utils import RuntimeRequirements
 from ovos_utils.ocp import MediaEntry, MediaType, PlaybackType, PlayerState, Playlist
 from ovos_workshop.decorators import intent_handler, ocp_featured_media, ocp_search
 from ovos_workshop.skills.common_play import OVOSCommonPlaybackSkill
+from ovos_workshop.skills.converse import ConversationalSkill
 
 from .engine import Engine, nest, normalize
 from .library import Library
@@ -41,10 +42,19 @@ from .picture import compose, data_url
 
 BUS = "ovos.adventure."
 ICON = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
+#: how speech to text may write "Emkay" - the adventures' names often start with it
+_EMKAY = re.compile(r"\b(?:em ?k[ae][yjie]?|em ?kay|m ?kay|m ?k|emkai|emkej|emkey|emke|emca[yi]?)\b")
+
+
+def spoken(text):
+    """A name or what was said, the way it is compared: normalized, and "m k" read as "emkay"."""
+    return _EMKAY.sub("emkay", normalize(text))
+
+
 DEFAULTS = {"music": True, "music_volume": 30, "pictures": True}
 
 
-class AdventureSkill(OVOSCommonPlaybackSkill):
+class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
     """A common play skill too: OCP takes every "play ...", so "play the sunken
     ship" comes here through OCP's search, as a game (MediaType.GAME)."""
 
@@ -67,6 +77,7 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
                          resume_handler=self._ocp_resume, **kwargs)
 
     def initialize(self):
+        self.add_event(f"{self.skill_id}.turn", self.handle_turn)
         self.library.discover()
         for msg_type, handler in (("register", self.handle_register),
                                   ("unregister", self.handle_unregister),
@@ -112,11 +123,11 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
     def _find(self, utterance):
         """The adventure named in what was said, or the only one there is."""
         adventures = self.library.all(self.lang)
-        said = normalize(utterance)
+        said = spoken(utterance)
         found = []
         for a in adventures:
             for name in a.names():
-                n = normalize(name)
+                n = spoken(name)
                 if n and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", said):
                     found.append((len(n), a.id))
         if found:
@@ -209,17 +220,18 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
         adventures = self.library.all(self.lang)
         if not adventures:
             return []
-        said = normalize(phrase)
+        said = spoken(phrase)
         game = media_type in (MediaType.GAME, MediaType.GENERIC)
-        best, length = None, 0
+        best, length, words = None, 0, 0
         for a in adventures:
             for name in [a.title, *a.names()]:
-                n = normalize(name)
+                n = spoken(name)
                 if n and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", said) and len(n) > length:
-                    best, length = a, len(n)
+                    best, length, words = a, len(n), len(n.split())
         if best:
             whole = length >= len(said) - 4             # the name and at most an article
-            return [self._entry(best, (100 if whole else 90) if game else (80 if whole else 0))]
+            # OCP may take "play the dragon's egg" for music or a film: a whole adventure name still wins
+            return [self._entry(best, (100 if whole else 90) if game else (80 if whole else 60 if words > 1 else 0))]
         if game and self.voc_match(phrase, "adventure_words"):
             only = adventures[0] if len(adventures) == 1 else None
             return [self._entry(only, 75)]
@@ -287,6 +299,13 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
         self._save()
         self._keep_active()
 
+    def _leave(self):
+        """Out of the active skills: what is said is everybody's again."""
+        try:
+            self.deactivate()
+        except Exception:
+            pass
+
     def _keep_active(self):
         activate = getattr(self, "activate", None)
         if activate:
@@ -299,12 +318,18 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
         return self.playing is not None
 
     def converse(self, message=None):
-        """While a game is on, what is said goes to the game."""
+        """While a game is on, what is said goes to the game - before any other
+        skill's intents ("down" is the game's, not the screen brightness'). The
+        answer to ovos-core is quick; the turn is played on the skill's own event."""
         if not self.playing or message is None:
             return False
         utterance = (message.data.get("utterances") or [""])[0]
-        self.play_turn(utterance)
+        self.bus.emit(message.forward(f"{self.skill_id}.turn", {"utterance": utterance}))
         return True
+
+    def handle_turn(self, message):
+        if self.playing:
+            self.play_turn(message.data.get("utterance", ""))
 
     def play_turn(self, utterance):
         adventure, engine = self.playing
@@ -324,6 +349,7 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
             self._forget_save(adventure.id)
             self.speak(answer + " " + self._say("won", moves=engine.g["moves"]))
             self.playing = None
+            self._leave()
             self._ocp_stopped()
             return
         if engine.g.get("lost"):
@@ -341,6 +367,7 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
 
     def end(self):
         self.playing = None
+        self._leave()
         self._stop_music()
         self._ocp_stopped()
         try:
@@ -348,10 +375,17 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
         except Exception:
             pass
 
+    def can_stop(self, message=None):
+        """The stop pipeline asks first: "stop" ends a game that is on."""
+        return bool(self.playing)
+
     def stop(self):
+        """"Stop": the game is saved and ends - "play ..." goes on with it."""
         if self.playing:
             self._save()
+            bye = self._say("bye", title=self.playing[0].title)
             self.end()
+            self.speak(bye)
             return True
         return False
 

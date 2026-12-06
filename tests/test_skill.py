@@ -142,3 +142,51 @@ def test_a_lost_game_starts_over(skill):
     turn(skill, "use the lamp on the door")
     assert skill.said[-1] == "The house is gone. Game over. Say play The little house to try again from the start."
     assert skill.playing is None and skill._load_game("mini") is None
+
+
+def test_speech_to_text_may_write_emkay_otherwise(skill):
+    """ "spil M.K. i rummet": the names that start with Emkay are found anyway."""
+    from ovos_utils.ocp import MediaType
+    from ovos_skill_adventure import spoken
+    assert spoken("Spil M.K. i rummet") == "spil emkay i rummet"
+    assert spoken("play em kay in space") == "play emkay in space"
+    assert spoken("Emkay's Quest") == "emkay's quest"
+    skill.library.register({"id": "space", "adventure": MINI, "texts": {"en-US": dict(MINI_TEXTS["en-US"], title="Emkay in space", names=["emkay in space"])}})
+    found = skill.search_adventures("m k in space", MediaType.GAME)
+    assert found and found[0].uri == "adventure:space" and found[0].match_confidence == 100
+    found = skill.search_adventures("emkay in space", MediaType.MUSIC)
+    assert found[0].match_confidence == 80                 # OCP thought it was music: the name still wins
+
+
+def test_the_game_goes_first_through_ovos_core(skill):
+    """ovos-core asks the active skills first (converse): a game on takes what is said,
+    so "down" is the game's - not another skill's (screen brightness)."""
+    skill.handle_play(say("play the little house"))
+    answers = []
+    skill.bus.on("skill.converse.pong", lambda m: answers.append(("pong", m.data["can_handle"])))
+    skill.bus.on("skill.converse.response", lambda m: answers.append(("response", m.data["result"])))
+    skill.bus.emit(Message(f"{skill.skill_id}.converse.ping", {}))
+    skill.bus.emit(Message(f"{skill.skill_id}.converse.request", {"utterances": ["take the lamp"], "lang": "en-US"}))
+    import time
+    for _ in range(50):                       # ovos-workshop answers converse on a thread
+        if ("response", True) in answers:
+            break
+        time.sleep(0.1)
+    time.sleep(0.2)
+    assert ("pong", True) in answers and ("response", True) in answers
+    assert "lamp" in skill.playing[1].g["inventory"]
+    assert sent(skill, "intent.service.skills.activate")                  # it keeps itself active
+    turn(skill, "stop playing")
+    assert sent(skill, "intent.service.skills.deactivate")                # and lets go when the game ends
+
+
+def test_stop_stops_the_game(skill):
+    """ovos-core's stop pipeline asks the skill (can_stop) and then stops it."""
+    skill.handle_play(say("play the little house"))
+    answers = []
+    skill.bus.on("skill.stop.pong", lambda m: answers.append(m.data["can_handle"]))
+    skill.bus.emit(Message(f"{skill.skill_id}.stop.ping", {}))
+    assert answers == [True]
+    skill.bus.emit(Message(f"{skill.skill_id}.stop", {}))
+    assert not skill.playing and not skill.can_stop()
+    assert "Say play" in skill.said[-1] or "Say continue" in skill.said[-1]
