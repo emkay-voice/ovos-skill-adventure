@@ -51,7 +51,7 @@ def spoken(text):
     return _EMKAY.sub("emkay", normalize(text))
 
 
-DEFAULTS = {"music": True, "music_volume": 30, "pictures": True, "layout": "auto"}
+DEFAULTS = {"music": True, "music_volume": 20, "pictures": True, "layout": "auto"}
 
 
 class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
@@ -465,7 +465,8 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
         self._stop_music()
         if not music:
             return
-        volume = min(1.0, float(music.get("volume", 0.3)) * self._setting("music_volume") / 30)
+        # background music: low, and never turned down while Emkay speaks (steady)
+        volume = min(1.0, float(music.get("volume", 0.2)) * self._setting("music_volume") / 30)
         data = dict(music, volume=round(volume, 2),
                     lang=self.lang, steady=True)
         threading.Thread(target=self._band, args=(data,), daemon=True).start()

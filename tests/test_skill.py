@@ -221,3 +221,17 @@ def test_an_installed_adventure_is_found_at_once(skill):
     skill.library.discover = lambda: looked.append(True)
     skill.bus.emit(Message("ovos.pip.install.complete", {"packages": ["ovos-adventure-plugin-night-watch"]}))
     assert looked == [True]
+
+
+def test_background_music_is_low_and_steady(skill):
+    """The band plays under the game: quiet, and not turned down while Emkay speaks."""
+    played = []
+    skill._band = lambda data: played.append(data)
+    skill._music = None
+    skill.handle_play(say("play the little house"))
+    import time
+    for _ in range(20):
+        if played:
+            break
+        time.sleep(0.05)
+    assert played and played[-1]["steady"] is True and played[-1]["volume"] <= 0.15

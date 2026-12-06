@@ -82,7 +82,7 @@ In the control panel (*Adventures*, under Everyday): see the adventures installe
 start one on the device, start over, stop – and:
 
 - **Show pictures** – on.
-- **Music from the jam band** – on, at **30 %** (the adventure's own volume; 60 % is twice as loud).
+- **Music from the jam band** – on, at **20 %** (30 % is the adventure's own volume, 60 % twice that). It is background music: low, and never turned down while Emkay speaks.
 - **Layout** – `auto` (as the screen stands), `portrait` or `landscape`.
 
 ## For developers
