@@ -270,7 +270,7 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
 
     def start(self, adventure, fresh=False):
         saved = None if fresh else (self._load_game(adventure.id) or self._synced_game(adventure.id))
-        if saved and not saved.get("won"):
+        if saved and not saved.get("won") and not saved.get("lost"):
             engine = Engine(adventure, saved, self._words())
             self.playing = (adventure, engine)
             self._show()
@@ -325,6 +325,12 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
             self.speak(answer + " " + self._say("won", moves=engine.g["moves"]))
             self.playing = None
             self._ocp_stopped()
+            return
+        if engine.g.get("lost"):
+            self._show()
+            self._forget_save(adventure.id)
+            self.speak(answer + " " + self._say("lost", title=adventure.title))
+            self.end()
             return
         self._save()
         self._show()
@@ -398,7 +404,7 @@ class AdventureSkill(OVOSCommonPlaybackSkill):
         for a in self.library.all(self.lang):
             saved = self._load_game(a.id)
             items.append({"id": a.id, "title": a.title, "text": a.texts.get("about", ""),
-                          "saved": bool(saved and not saved.get("won")),
+                          "saved": bool(saved and not saved.get("won") and not saved.get("lost")),
                           "rooms": len(a.rooms), "from": self.library.found[a.id].get("from", "")})
         self.bus.emit(message.response({"items": items, "playing": self.playing[0].id if self.playing else ""}))
 

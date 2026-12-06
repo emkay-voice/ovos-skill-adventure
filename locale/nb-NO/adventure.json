@@ -83,5 +83,7 @@
  "say.bye": "Spillet ditt er lagret. Si fortsett {title} for å spille videre.",
  "say.won": "Du klarte det på {moves} trekk. Bra jobba!",
  "say.score": "Du har {points} av {max} poeng.",
- "say.no_score": "Dette eventyret teller ikke poeng."
+ "say.no_score": "Dette eventyret teller ikke poeng.",
+ "say.lives_left": "Du har {left} sjanser igjen.",
+ "say.lost": "Spillet er over. Si spill {title} for å prøve igjen fra begynnelsen."
 }

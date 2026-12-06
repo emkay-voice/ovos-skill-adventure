@@ -84,5 +84,7 @@
  "say.bye": "La partita è salvata. Di' continua {title} per riprendere.",
  "say.won": "Ce l'hai fatta in {moves} mosse. Bravo!",
  "say.score": "Hai {points} punti su {max}.",
- "say.no_score": "Questa avventura non conta i punti."
+ "say.no_score": "Questa avventura non conta i punti.",
+ "say.lives_left": "Ti restano {left} possibilità.",
+ "say.lost": "La partita è finita. Di' gioca a {title} per ricominciare dall'inizio."
 }

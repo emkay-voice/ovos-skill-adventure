@@ -86,5 +86,7 @@
  "say.bye": "Dein Spiel ist gespeichert. Sag mach mit {title} weiter, um fortzufahren.",
  "say.won": "Geschafft, in {moves} Zügen. Gut gemacht!",
  "say.score": "Du hast {points} von {max} Punkten.",
- "say.no_score": "Dieses Abenteuer zählt keine Punkte."
+ "say.no_score": "Dieses Abenteuer zählt keine Punkte.",
+ "say.lives_left": "Du hast noch {left} Versuche.",
+ "say.lost": "Das Spiel ist aus. Sag spiele {title}, um es von vorn zu versuchen."
 }

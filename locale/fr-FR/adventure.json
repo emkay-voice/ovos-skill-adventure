@@ -84,5 +84,7 @@
  "say.bye": "Votre partie est enregistrée. Dites continue {title} pour reprendre.",
  "say.won": "Vous avez réussi, en {moves} coups. Bravo !",
  "say.score": "Tu as {points} points sur {max}.",
- "say.no_score": "Cette aventure ne compte pas les points."
+ "say.no_score": "Cette aventure ne compte pas les points.",
+ "say.lives_left": "Il te reste {left} chances.",
+ "say.lost": "La partie est finie. Dis joue à {title} pour recommencer depuis le début."
 }

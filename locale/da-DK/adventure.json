@@ -99,5 +99,7 @@
  "say.bye": "Dit spil er gemt. Sig fortsæt {title} for at spille videre.",
  "say.won": "Du klarede det på {moves} træk. Godt gået!",
  "say.score": "Du har {points} af {max} point.",
- "say.no_score": "Det her eventyr tæller ikke point."
+ "say.no_score": "Det her eventyr tæller ikke point.",
+ "say.lives_left": "Du har {left} chancer tilbage.",
+ "say.lost": "Spillet er slut. Sig spil {title} for at prøve igen fra begyndelsen."
 }

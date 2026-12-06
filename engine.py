@@ -25,7 +25,8 @@ verbs (look, take, go, use ... on ..., what am I carrying, help) and the
 adventure's names for its rooms, things and exits.
 
 A game is a plain dict, so it can be saved and shared:
-{"room", "inventory", "flags", "shown", "moves", "visited", "hint", "won"}.
+{"room", "inventory", "flags", "shown", "moves", "visited", "hint", "won"},
+and "lost" (no chances left), "fails", "points" once they happen.
 """
 import random
 import re
@@ -124,6 +125,7 @@ class Engine:
         self.a = adventure
         self.g = game
         self.w = nest(words)
+        self._used = None        # the thing used in the turn now ("remove": "*")
         self.voice = None        # who spoke the last answer: a voice of the adventure's, or the narrator (None)
 
     def _say(self, key, **values):
@@ -234,7 +236,7 @@ class Engine:
 
     def _chatter(self, text):
         """A voice that speaks up by itself now and then ("chatter": its lines, "every": so many moves)."""
-        if self.voice or self.g.get("won"):
+        if self.voice or self.g.get("won") or self.g.get("lost"):
             return text
         for name, voice in (self.a.data.get("voices") or {}).items():
             every, lines = voice.get("every"), _list(voice.get("chatter"))
@@ -274,6 +276,10 @@ class Engine:
             if item not in self.g["inventory"]:
                 self.g["inventory"].append(item)
         for item in _list(rule.get("remove")):
+            if item == "*":                            # the thing that was used, whatever it was
+                item = self._used
+                if not item or item not in self.g["inventory"]:
+                    continue
             if item in self.g["inventory"]:
                 self.g["inventory"].remove(item)
             self.g.setdefault("gone", []).append(item)
@@ -285,8 +291,24 @@ class Engine:
         text = self.a.say(rule["say"]) if rule.get("say") else ""
         if rule.get("voice") and text:
             self.voice = rule["voice"]
+        if rule.get("fail"):
+            return self._fail(text, rule.get("move"))
         if rule.get("move"):
             text = (text + " " + self._enter(rule["move"])).strip()
+        return text
+
+    def _fail(self, text, back=None):
+        """It went wrong: one chance less (an adventure's "lives"), and back to where it says.
+        With no chances left the game is lost."""
+        self.g["fails"] = self.g.get("fails", 0) + 1
+        lives = int(self.a.data.get("lives", 0) or 0)
+        if lives and self.g["fails"] >= lives:
+            self.g["lost"] = True
+            return (text + " " + " ".join(self.a.texts.get("lose", []))).strip()
+        if lives:
+            text = (text + " " + self._say("lives_left", left=lives - self.g["fails"])).strip()
+        if back:
+            text = (text + " " + self._enter(back)).strip()
         return text
 
     def _look(self, named):
@@ -362,6 +384,7 @@ class Engine:
             # things in the room can be used on, not with
             if target is None:
                 target, item = item, None
+        self._used = item or target
         rule, ok = self._rule("use", item, target)
         if rule is None and target and item:
             rule, ok = self._rule("use", target, item)            # "use the hatch with the weld"

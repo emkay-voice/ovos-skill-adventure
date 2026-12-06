@@ -84,5 +84,7 @@
  "say.bye": "A túa partida está gardada. Di continúa {title} para seguir.",
  "say.won": "Conseguíchelo en {moves} movementos. Moi ben!",
  "say.score": "Tes {points} de {max} puntos.",
- "say.no_score": "Esta aventura non conta puntos."
+ "say.no_score": "Esta aventura non conta puntos.",
+ "say.lives_left": "Quédanche {left} oportunidades.",
+ "say.lost": "Acabou a partida. Di xoga a {title} para comezar de novo."
 }

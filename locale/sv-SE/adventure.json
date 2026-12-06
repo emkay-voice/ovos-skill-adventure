@@ -84,5 +84,7 @@
  "say.bye": "Ditt spel är sparat. Säg fortsätt {title} för att spela vidare.",
  "say.won": "Du klarade det på {moves} drag. Bra gjort!",
  "say.score": "Du har {points} av {max} poäng.",
- "say.no_score": "Det här äventyret räknar inte poäng."
+ "say.no_score": "Det här äventyret räknar inte poäng.",
+ "say.lives_left": "Du har {left} chanser kvar.",
+ "say.lost": "Spelet är slut. Säg spela {title} för att försöka igen från början."
 }

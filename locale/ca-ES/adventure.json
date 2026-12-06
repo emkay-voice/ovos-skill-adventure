@@ -85,5 +85,7 @@
  "say.bye": "La partida està desada. Digues continua {title} per seguir.",
  "say.won": "Ho has aconseguit en {moves} moviments. Molt bé!",
  "say.score": "Tens {points} de {max} punts.",
- "say.no_score": "Aquesta aventura no compta punts."
+ "say.no_score": "Aquesta aventura no compta punts.",
+ "say.lives_left": "Et queden {left} oportunitats.",
+ "say.lost": "La partida s'ha acabat. Digues juga a {title} per començar de nou."
 }

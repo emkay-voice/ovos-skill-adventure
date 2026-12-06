@@ -80,5 +80,7 @@
  "say.bye": "Zure jokoa gorde da. Esan jarraitu {title} aurrera egiteko.",
  "say.won": "Lortu duzu, {moves} mugimendutan. Oso ondo!",
  "say.score": "{points} puntu dituzu, {max}etik.",
- "say.no_score": "Abentura honek ez ditu puntuak zenbatzen."
+ "say.no_score": "Abentura honek ez ditu puntuak zenbatzen.",
+ "say.lives_left": "{left} aukera geratzen zaizkizu.",
+ "say.lost": "Jokoa amaitu da. Esan jokatu {title} hasieratik berriro saiatzeko."
 }

@@ -102,6 +102,18 @@ about; `use` can have `on` – a thing or an exit id, or `*` for anything.
   have; at the end the win says it too. The most there are is every rule's points added up, or
   `"max_points"` at the top when some can't all be had (two ways to solve the same thing).
 
+- `"*"` as the thing or the `on`: any. The first rule that fits wins, so put the right answers first
+  and a `"*"` rule after them for everything else.
+- `fail`: it went wrong. With `"lives": 3` at the top the player has three chances: each `fail` takes
+  one ("You have 2 chances left") and `move`s them back where the rule says; the last one loses the
+  game – the texts' `lose` is said, and the game starts over next time. `"remove": "*"` takes away the
+  thing that was used, whatever it was – the T. rex ate it.
+
+```json
+{"use": "bone", "on": "trex", "unless": "trex_calm", "remove": "bone", "set": "trex_calm", "say": "trex_fetch"},
+{"use": "*", "on": "trex", "unless": "trex_calm", "remove": "*", "fail": true, "say": "trex_chase", "move": "guardroom"}
+```
+
 A `go` rule happens on the way in: the room is described first, then what the rule says – unless the
 rule `move`s you somewhere else.
 

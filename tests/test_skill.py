@@ -128,3 +128,17 @@ def test_the_control_panel(skill):
     assert skill.playing is None
     skill.bus.emit(Message("ovos.adventure.reset", {"id": "mini"}))
     assert skill._load_game("mini") is None
+
+
+def test_a_lost_game_starts_over(skill):
+    import json
+    data = json.loads(json.dumps(MINI))
+    data["lives"] = 1
+    data["actions"].append({"use": "*", "on": "door", "fail": True})
+    skill.library.register({"id": "mini", "adventure": data,
+                            "texts": {"en-US": dict(MINI_TEXTS["en-US"], lose=["The house is gone."])}})
+    skill.handle_play(say("play the little house"))
+    turn(skill, "take the lamp")
+    turn(skill, "use the lamp on the door")
+    assert skill.said[-1] == "The house is gone. Game over. Say play The little house to try again from the start."
+    assert skill.playing is None and skill._load_game("mini") is None

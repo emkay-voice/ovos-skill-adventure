@@ -148,3 +148,20 @@ def test_points_once_and_said_at_the_end(mini, words):
     assert e.handle("go out").endswith("You have 8 of 8 points.")
     mini.data["max_points"] = 10
     assert mini.max_points() == 10
+
+
+def test_it_can_go_wrong(mini, words):
+    """"fail": a chance less, the thing used is gone ("remove": "*") and back to the hall;
+    with no chances left ("lives") the game is lost."""
+    mini.data["lives"] = 2
+    mini.texts["lose"] = ["The door slams for good."]
+    mini.texts["say"]["wrong"] = "The door bites it!"
+    mini.actions.append({"use": "*", "on": "door", "remove": "*", "fail": True, "say": "wrong", "move": "hall"})
+    e = Engine(mini, mini.new_game(), words)
+    play(e, "take the lamp")
+    said = e.handle("use the lamp on the door")
+    assert said.startswith("The door bites it! You have 1 chances left. A hall.")
+    assert "lamp" not in e.g["inventory"] and e.g["fails"] == 1 and not e.g.get("lost")
+    e.g["inventory"].append("picture")
+    assert e.handle("use the picture on the door") == "The door bites it! The door slams for good."
+    assert e.g["lost"] and not e.g["won"]
