@@ -17,5 +17,9 @@
  "adventure.layout": "Skärmlayout",
  "adventure.layout_auto": "Som skärmen står",
  "adventure.layout_portrait": "Stående (porträtt)",
- "adventure.layout_landscape": "Liggande (landskap)"
+ "adventure.layout_landscape": "Liggande (landskap)",
+ "adventure.answer_seconds": "Betänketid (sekunder)",
+ "adventure.answer_seconds.hint": "Hur länge den väntar tyst på ett svar – och lyssnar utan väckningsord – innan en vänlig påminnelse.",
+ "adventure.listen_during_music": "Lyssna utan väckningsord medan musiken spelar",
+ "adventure.listen_during_music.hint": "Stäng av det om enheten hör sin egen musik som ord (en enhet utan ekoeliminering)."
 }

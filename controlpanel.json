@@ -90,6 +90,23 @@
        "label": "adventure.layout_landscape"
       }
      ]
+    },
+    {
+     "name": "listen_during_music",
+     "label": "adventure.listen_during_music",
+     "hint": "adventure.listen_during_music.hint",
+     "type": "checkbox",
+     "default": true
+    },
+    {
+     "name": "answer_seconds",
+     "label": "adventure.answer_seconds",
+     "hint": "adventure.answer_seconds.hint",
+     "type": "number",
+     "default": 60,
+     "min": 10,
+     "max": 300,
+     "step": 10
     }
    ]
   }

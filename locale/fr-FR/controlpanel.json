@@ -17,5 +17,9 @@
  "adventure.layout": "Disposition de l'écran",
  "adventure.layout_auto": "Selon l'écran",
  "adventure.layout_portrait": "Debout (portrait)",
- "adventure.layout_landscape": "Couché (paysage)"
+ "adventure.layout_landscape": "Couché (paysage)",
+ "adventure.answer_seconds": "Temps de réflexion (secondes)",
+ "adventure.answer_seconds.hint": "Combien de temps il attend une réponse en silence – en écoutant sans mot d'activation – avant un gentil rappel.",
+ "adventure.listen_during_music": "Écouter sans mot d'activation pendant la musique",
+ "adventure.listen_during_music.hint": "Désactivez-le si l'appareil entend sa propre musique comme des mots (un appareil sans annulation d'écho)."
 }

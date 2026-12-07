@@ -17,5 +17,9 @@
  "adventure.layout": "Screen layout",
  "adventure.layout_auto": "As the screen stands",
  "adventure.layout_portrait": "Standing (portrait)",
- "adventure.layout_landscape": "Lying (landscape)"
+ "adventure.layout_landscape": "Lying (landscape)",
+ "adventure.answer_seconds": "Time to think (seconds)",
+ "adventure.answer_seconds.hint": "How long it waits quietly for an answer – listening without the wake word – before a kind reminder.",
+ "adventure.listen_during_music": "Listen without the wake word while the music plays",
+ "adventure.listen_during_music.hint": "Turn it off if the device hears its own music as words (a device without echo cancellation)."
 }

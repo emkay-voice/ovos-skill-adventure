@@ -17,5 +17,9 @@
  "adventure.layout": "Schermindeling",
  "adventure.layout_auto": "Zoals het scherm staat",
  "adventure.layout_portrait": "Staand (portret)",
- "adventure.layout_landscape": "Liggend (landschap)"
+ "adventure.layout_landscape": "Liggend (landschap)",
+ "adventure.answer_seconds": "Bedenktijd (seconden)",
+ "adventure.answer_seconds.hint": "Hoe lang er stil op een antwoord wordt gewacht – luisterend zonder activeringswoord – voor een vriendelijke herinnering.",
+ "adventure.listen_during_music": "Luisteren zonder activeringswoord terwijl de muziek speelt",
+ "adventure.listen_during_music.hint": "Zet het uit als het apparaat zijn eigen muziek als woorden hoort (een apparaat zonder echo-onderdrukking)."
 }

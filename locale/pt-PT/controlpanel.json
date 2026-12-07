@@ -17,5 +17,9 @@
  "adventure.layout": "Disposição do ecrã",
  "adventure.layout_auto": "Como o ecrã estiver",
  "adventure.layout_portrait": "Ao alto (retrato)",
- "adventure.layout_landscape": "Deitado (paisagem)"
+ "adventure.layout_landscape": "Deitado (paisagem)",
+ "adventure.answer_seconds": "Tempo para pensar (segundos)",
+ "adventure.answer_seconds.hint": "Quanto tempo espera em silêncio por uma resposta – a ouvir sem palavra de ativação – antes de um lembrete simpático.",
+ "adventure.listen_during_music": "Ouvir sem palavra de ativação enquanto a música toca",
+ "adventure.listen_during_music.hint": "Desative se o dispositivo ouvir a sua própria música como palavras (um dispositivo sem cancelamento de eco)."
 }
