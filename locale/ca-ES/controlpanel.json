@@ -17,5 +17,9 @@
  "adventure.layout": "Disposició de la pantalla",
  "adventure.layout_auto": "Segons com estigui la pantalla",
  "adventure.layout_portrait": "Dreta (vertical)",
- "adventure.layout_landscape": "Ajaguda (horitzontal)"
+ "adventure.layout_landscape": "Ajaguda (horitzontal)",
+ "adventure.answer_seconds": "Temps per pensar (segons)",
+ "adventure.answer_seconds.hint": "Quant de temps espera en silenci una resposta – escoltant sense paraula d'activació – abans d'un recordatori amable.",
+ "adventure.listen_during_music": "Escoltar sense paraula d'activació mentre sona la música",
+ "adventure.listen_during_music.hint": "Desactiva-ho si el dispositiu sent la seva pròpia música com a paraules (un dispositiu sense cancel·lació d'eco)."
 }

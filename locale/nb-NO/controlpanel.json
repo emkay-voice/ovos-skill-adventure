@@ -17,5 +17,9 @@
  "adventure.layout": "Skjermoppsett",
  "adventure.layout_auto": "Slik skjermen står",
  "adventure.layout_portrait": "Stående (portrett)",
- "adventure.layout_landscape": "Liggende (landskap)"
+ "adventure.layout_landscape": "Liggende (landskap)",
+ "adventure.answer_seconds": "Betenkningstid (sekunder)",
+ "adventure.answer_seconds.hint": "Hvor lenge det ventes stille på et svar – og lyttes uten vekkeord – før en vennlig påminnelse.",
+ "adventure.listen_during_music": "Lytt uten vekkeord mens musikken spiller",
+ "adventure.listen_during_music.hint": "Slå det av hvis enheten hører sin egen musikk som ord (en enhet uten ekkodemping)."
 }

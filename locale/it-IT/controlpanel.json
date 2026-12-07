@@ -17,5 +17,9 @@
  "adventure.layout": "Disposizione dello schermo",
  "adventure.layout_auto": "Come sta lo schermo",
  "adventure.layout_portrait": "In verticale (ritratto)",
- "adventure.layout_landscape": "In orizzontale (paesaggio)"
+ "adventure.layout_landscape": "In orizzontale (paesaggio)",
+ "adventure.answer_seconds": "Tempo per pensare (secondi)",
+ "adventure.answer_seconds.hint": "Quanto aspetta in silenzio una risposta – ascoltando senza parola di attivazione – prima di un gentile promemoria.",
+ "adventure.listen_during_music": "Ascoltare senza parola di attivazione mentre suona la musica",
+ "adventure.listen_during_music.hint": "Disattivalo se il dispositivo sente la propria musica come parole (un dispositivo senza cancellazione dell'eco)."
 }

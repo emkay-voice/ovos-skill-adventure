@@ -17,5 +17,9 @@
  "adventure.layout": "Pantailaren diseinua",
  "adventure.layout_auto": "Pantaila dagoen bezala",
  "adventure.layout_portrait": "Zutik (bertikala)",
- "adventure.layout_landscape": "Etzanda (horizontala)"
+ "adventure.layout_landscape": "Etzanda (horizontala)",
+ "adventure.answer_seconds": "Pentsatzeko denbora (segundoak)",
+ "adventure.answer_seconds.hint": "Zenbat denbora itxaroten duen isilik erantzun baten zain – esnatze-hitzik gabe entzuten – oroigarri atsegin baten aurretik.",
+ "adventure.listen_during_music": "Entzun esnatze-hitzik gabe musika jotzen ari den bitartean",
+ "adventure.listen_during_music.hint": "Desaktibatu gailuak bere musika hitz gisa entzuten badu (oihartzun-ezabapenik gabeko gailua)."
 }

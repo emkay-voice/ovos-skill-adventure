@@ -17,5 +17,9 @@
  "adventure.layout": "Bildschirm",
  "adventure.layout_auto": "Wie der Bildschirm steht",
  "adventure.layout_portrait": "Hochkant (Hochformat)",
- "adventure.layout_landscape": "Quer (Querformat)"
+ "adventure.layout_landscape": "Quer (Querformat)",
+ "adventure.answer_seconds": "Bedenkzeit (Sekunden)",
+ "adventure.answer_seconds.hint": "Wie lange still auf eine Antwort gewartet wird – ohne Aktivierungswort zugehört – vor einer freundlichen Erinnerung.",
+ "adventure.listen_during_music": "Ohne Aktivierungswort zuhören, während die Musik spielt",
+ "adventure.listen_during_music.hint": "Ausschalten, wenn das Gerät seine eigene Musik als Worte hört (ein Gerät ohne Echounterdrückung)."
 }

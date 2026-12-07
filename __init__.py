@@ -29,6 +29,7 @@ import threading
 from pathlib import Path
 
 from ovos_bus_client.message import Message
+from ovos_patient_listening import PatientListening
 from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_utils.ocp import MediaEntry, MediaType, PlaybackType, PlayerState, Playlist
@@ -51,10 +52,11 @@ def spoken(text):
     return _EMKAY.sub("emkay", normalize(text))
 
 
-DEFAULTS = {"music": True, "music_volume": 20, "pictures": True, "layout": "auto"}
+DEFAULTS = {"music": True, "music_volume": 20, "pictures": True, "layout": "auto",
+            "listen_during_music": True}
 
 
-class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
+class AdventureSkill(PatientListening, ConversationalSkill, OVOSCommonPlaybackSkill):
     """A common play skill too: OCP takes every "play ...", so "play the sunken
     ship" comes here through OCP's search, as a game (MediaType.GAME)."""
 
@@ -220,8 +222,8 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
 
     def _ask_which(self, adventures):
         """"Which adventure? I have ..." - and the answer picks it."""
-        answer = self.get_response(self._say("which", list=self._join([a.title for a in adventures])),
-                                   num_retries=0)
+        answer = self.ask_patiently(self._say("which", list=self._join([a.title for a in adventures])),
+                                    reminders=1)
         return self._find(answer) if answer else None
 
     @intent_handler("list.intent")
@@ -312,6 +314,7 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
     def _ocp_pause(self, message=None):
         self._save()
         self._stop_music()
+        self.done_waiting()            # paused: the wake word again until it goes on
         return True
 
     def _ocp_resume(self, message=None):
@@ -319,6 +322,7 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
             self._music = None
             self._play_music()
             self.speak(self.playing[1].describe(), expect_response=True)
+            self.wait_patiently(listen=self._hears_over_music())
         return True
 
     def _ocp_stopped(self):
@@ -345,7 +349,7 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
             intro = " ".join(adventure.texts.get("intro", []))
             self.speak((intro + " " + engine.describe()).strip(), expect_response=True)
         self._save()
-        self._keep_active()
+        self.wait_patiently(listen=self._hears_over_music())
 
     def _leave(self):
         """Out of the active skills: what is said is everybody's again."""
@@ -354,13 +358,11 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
         except Exception:
             pass
 
-    def _keep_active(self):
-        activate = getattr(self, "activate", None)
-        if activate:
-            try:
-                activate()
-            except Exception:
-                pass
+    def _hears_over_music(self):
+        """Your next move is heard without the wake word (ovos-patient-listening) -
+        unless the music plays and listen_during_music is off: on a device
+        without echo cancellation the listener would hear the music as words."""
+        return not self._music or bool(self._setting("listen_during_music"))
 
     def can_converse(self, message=None):
         return self.playing is not None
@@ -372,6 +374,7 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
         if not self.playing or message is None:
             return False
         utterance = (message.data.get("utterances") or [""])[0]
+        self.answered()
         self.bus.emit(message.forward(f"{self.skill_id}.turn", {"utterance": utterance}))
         return True
 
@@ -397,6 +400,7 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
             self._forget_save(adventure.id)
             self.speak(answer + " " + self._say("won", moves=engine.g["moves"]))
             self.playing = None
+            self.done_waiting()
             self._leave()
             self._ocp_stopped()
             return
@@ -411,10 +415,11 @@ class AdventureSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
         if engine.g["room"] != room:
             self._play_music()
         self.speak(answer, expect_response=True)
-        self._keep_active()
+        self.wait_patiently(listen=self._hears_over_music())
 
     def end(self):
         self.playing = None
+        self.done_waiting()
         self._leave()
         self._stop_music()
         self._ocp_stopped()

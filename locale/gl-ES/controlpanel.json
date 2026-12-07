@@ -17,5 +17,9 @@
  "adventure.layout": "Disposición da pantalla",
  "adventure.layout_auto": "Segundo estea a pantalla",
  "adventure.layout_portrait": "De pé (vertical)",
- "adventure.layout_landscape": "Deitada (horizontal)"
+ "adventure.layout_landscape": "Deitada (horizontal)",
+ "adventure.answer_seconds": "Tempo para pensar (segundos)",
+ "adventure.answer_seconds.hint": "Canto tempo agarda en silencio unha resposta – escoitando sen palabra de activación – antes dun recordatorio amable.",
+ "adventure.listen_during_music": "Escoitar sen palabra de activación mentres soa a música",
+ "adventure.listen_during_music.hint": "Desactívao se o dispositivo oe a súa propia música como palabras (un dispositivo sen cancelación de eco)."
 }
