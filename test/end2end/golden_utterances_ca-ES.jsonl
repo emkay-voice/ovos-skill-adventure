@@ -1,0 +1,6 @@
+{"utterance": "quines aventures tens", "lang": "ca-ES", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "quines aventures hi ha", "lang": "ca-ES", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "a quines aventures puc jugar", "lang": "ca-ES", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "juguem a una aventura", "lang": "ca-ES", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "juga a una aventura", "lang": "ca-ES", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "comença una aventura", "lang": "ca-ES", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}

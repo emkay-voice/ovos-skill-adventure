@@ -1,0 +1,6 @@
+{"utterance": "vilka äventyr har du", "lang": "sv-SE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "vilka äventyr finns det", "lang": "sv-SE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "vilka äventyr kan jag spela", "lang": "sv-SE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "nu spelar vi ett äventyr", "lang": "sv-SE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "spela ett äventyr", "lang": "sv-SE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "starta ett äventyr", "lang": "sv-SE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}

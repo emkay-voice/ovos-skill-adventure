@@ -1,0 +1,6 @@
+{"utterance": "welke avonturen heb je", "lang": "nl-NL", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "welke avonturen zijn er", "lang": "nl-NL", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "welke avonturen kan ik spelen", "lang": "nl-NL", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "laten we een avontuur spelen", "lang": "nl-NL", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "speel een avontuur", "lang": "nl-NL", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "start een avontuur", "lang": "nl-NL", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}

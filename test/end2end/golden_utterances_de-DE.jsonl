@@ -1,0 +1,6 @@
+{"utterance": "welche abenteuer hast du", "lang": "de-DE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "welche abenteuer gibt es", "lang": "de-DE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "welche abenteuer kann ich spielen", "lang": "de-DE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "lass uns ein abenteuer spielen", "lang": "de-DE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "spiel ein abenteuer", "lang": "de-DE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "starte ein abenteuer", "lang": "de-DE", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}

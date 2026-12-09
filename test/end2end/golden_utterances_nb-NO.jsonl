@@ -1,0 +1,6 @@
+{"utterance": "hvilke eventyr har du", "lang": "nb-NO", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "hvilke eventyr finnes", "lang": "nb-NO", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "hvilke eventyr kan jeg spille", "lang": "nb-NO", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "list.intent", "machine_generated": true}
+{"utterance": "la oss spille et eventyr", "lang": "nb-NO", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "spill et eventyr", "lang": "nb-NO", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "start et eventyr", "lang": "nb-NO", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
