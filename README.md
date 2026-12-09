@@ -1,4 +1,4 @@
-# <img src='icon.png' card_color='#6D4C9F' width='50' height='50' style='vertical-align:bottom'/> Adventures
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png' card_color='#6D4C9F' width='50' height='50' style='vertical-align:bottom'/> Adventures
 
 **Voice adventures: explore, pick things up and solve puzzles by voice.** The room is on the screen,
 with the things in it and what you carry, and the jam band plays along. Made for
@@ -63,7 +63,7 @@ on top, the room in the full width, then what you carry, big and with names, and
 Emkay's browser tells the skill which way the screen stands, and when you turn the phone, the
 picture turns with it. The **Layout** setting can also be set to `portrait` or `landscape`.
 
-<img src='screenshot-portrait.png' alt='An adventure on a standing screen' height='400'/>
+<img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/screenshot-portrait.png' alt='An adventure on a standing screen' height='400'/>
 
 ## Make your own adventure
 
@@ -71,7 +71,7 @@ Two ways:
 
 - **As a plugin**: a Python package with `adventure.json`, the texts in `locale/<lang>/adventure.json`
   and pictures in `pictures/*.svg`, and an entry point in the group `ovos.adventure`. The format is in
-  [ADVENTURES.md](ADVENTURES.md); the sunken ship is a complete example.
+  [ADVENTURES.md](https://github.com/emkay-voice/ovos-skill-adventure/blob/main/ADVENTURES.md); the sunken ship is a complete example.
 - **In [Emkay Blocks](https://blocks.emkay.ai)**: put rooms, exits, things and rules together as
   blocks, give the rooms a picture and the adventure music from the jam band, and Blocks makes it a
   skill. That skill hands its adventure to this one over the bus (`ovos.adventure.register`).
