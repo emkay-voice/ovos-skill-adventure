@@ -2,8 +2,18 @@
  "controlpanel": 1,
  "id": "adventure",
  "title": "adventure.title",
- "group": "everyday",
- "order": 74,
+ "group": "games",
+ "groups": [
+  {
+   "id": "games",
+   "title": {
+    "key": "nav.group.games",
+    "label": "Games"
+   },
+   "order": 7,
+   "level": "everyday"
+  }
+ ],
  "icon": "controlpanel.svg",
  "bus": "ovos.adventure.",
  "blocks": [
