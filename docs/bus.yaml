@@ -5,7 +5,7 @@ emits:
   ovos.adventure.discover:
     when: at start – asks skills that bring an adventure over the bus to register it
   ovos.common_play.player.state:
-    when: tell OCP the game is over, so "next", "pause" and "play" are its own again
+    when: Tell OCP the game is over, so "next", "pause" and "play" are its own again
     data: '{state}'
   ovos.jamband.background.start:
     when: asks the jam band for background music
@@ -13,7 +13,7 @@ emits:
     when: stops the jam band's background music
     data: '{finish}'
   ovos.phal.sensor.get:
-    when: emkay's browser tells which way the screen stands (ovos-phal-plugin-browser)
+    when: at start – which way the screen stands, to draw for it
     data: '{sensor_ids}'
   ovos.sync.get:
     when: A game saved on another of your devices (My Emkay), if newer
