@@ -235,3 +235,35 @@ def test_background_music_is_low_and_steady(skill):
             break
         time.sleep(0.05)
     assert played and played[-1]["steady"] is True and played[-1]["volume"] <= 0.15
+
+
+def _named_lines(skill):
+    return [m.data["samples"] for m in sent(skill, "padatious:register_intent") if ":named" in m.data["name"]]
+
+
+def test_only_the_names_there_are_start_one(skill):
+    """ "continue the little house" is the skill's, "start a timer" never is: named.intent has the
+    adventures' own names, and a new adventure's too."""
+    skill._know_names()
+    lines = _named_lines(skill)[-1]
+    assert not any("{" in line for line in lines)
+    assert "(continue|resume) the little house" in lines and "let's play little house" in lines
+    count = len(_named_lines(skill))
+    skill._know_names()
+    assert len(_named_lines(skill)) == count                      # nothing new: nothing to train
+    skill.bus.emit(Message("ovos.adventure.register", {"id": "space", "adventure": MINI, "texts": {
+        "en-US": dict(MINI_TEXTS["en-US"], title="Emkay in space", names=[])}}))
+    lines = _named_lines(skill)[-1]
+    assert "(play|start) emkay in space" in lines and "(play|start) m k in space" in lines
+    name = [m for m in sent(skill, "padatious:register_intent") if ":named" in m.data["name"]][-1].data["name"]
+    skill.bus.emit(say("continue the little house").forward(name, {"utterance": "continue the little house"}))
+    assert skill.playing[0].id == "mini"
+
+
+def test_start_the_adventure_over(skill):
+    skill.handle_play(say("play the little house"))
+    turn(skill, "take the lamp")
+    turn(skill, "stop playing")
+    assert skill._load_game("mini")["inventory"] == ["lamp"]
+    skill.handle_play(say("start the adventure over"))
+    assert skill.playing[1].g["inventory"] == [] and "Welcome back" not in skill.said[-1]

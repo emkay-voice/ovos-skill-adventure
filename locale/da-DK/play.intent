@@ -1,10 +1,7 @@
 lad os spille et eventyr
 (spil|start) et eventyr
-(spil|start) {adventure}
-lad os spille {adventure}
-fortsæt {adventure}
 fortsæt eventyret
-start {adventure} forfra
+start eventyret forfra
 jeg vil spille et eventyr
 (spil|start) eventyr {adventure}
 (spil|start) {adventure} eventyr

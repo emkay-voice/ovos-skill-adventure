@@ -1,0 +1,4 @@
+(play|start) {adventure}
+let's play {adventure}
+(continue|resume) {adventure}
+start {adventure} over

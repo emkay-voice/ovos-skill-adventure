@@ -34,8 +34,10 @@ skill too: when OCP searches for "the sunken ship", the skill answers with the a
 (`MediaType.GAME`), and OCP hands it over. *Play an adventure* (or *play a game*) without a name, and
 the skill asks which one. The adventures are in OCP's menu on the screen too, and when a game ends,
 OCP is told, so *pause*, *next* and *play* are the music's again. Without OCP, the skill's own
-*play* intent does the same. Speech to text may write *Emkay* as *M.K.*, *em kay* or *emkai*; the
-skill reads them all as Emkay, so *play Emkay in space* finds its adventure anyway. And if OCP
+intents do the same, and *continue the sunken ship* and *let's play the sunken ship* always go to them:
+they know the adventures you have by name (`named.intent`, filled in when an adventure is found or
+registered), so *start a timer* is never an adventure. Speech to text may write *Emkay* as *M.K.*,
+*em kay* or *emkai*; the skill reads them all as Emkay, so *play Emkay in space* finds its adventure anyway. And if OCP
 takes a name for music, say that it is a game: *play the game the sunken ship* or *play the sunken
 ship adventure* ("spil spillet det sunkne skib", "spil eventyret det sunkne skib") – then the
 adventure wins whatever OCP guessed.

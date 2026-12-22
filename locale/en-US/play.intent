@@ -1,10 +1,7 @@
 let's play an adventure
 (play|start) an adventure
-(play|start) {adventure}
-let's play {adventure}
-(continue|resume) {adventure}
 (continue|resume) the adventure
-start {adventure} over
+start the adventure over
 i want to play an adventure
 (play|start) adventure {adventure}
 (play|start) {adventure} adventure

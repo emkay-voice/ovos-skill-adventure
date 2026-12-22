@@ -4,3 +4,4 @@
 {"utterance": "lad os spille et eventyr", "lang": "da-DK", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
 {"utterance": "spil et eventyr", "lang": "da-DK", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
 {"utterance": "start et eventyr", "lang": "da-DK", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "start eventyret forfra", "lang": "da-DK", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}

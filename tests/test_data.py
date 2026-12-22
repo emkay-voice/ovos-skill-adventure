@@ -36,6 +36,20 @@ def test_intents_and_skill_json(lang):
 
 
 @pytest.mark.parametrize("lang", LANGS)
+def test_no_line_is_only_a_verb_and_any_name(lang):
+    """ "(play|start) {adventure}" took "start a timer for five minutes": a line with an open
+    name also says adventure or game. Names on their own are in named.intent."""
+    folder = ROOT / "locale" / lang
+    words = set(re.findall(r"\w+", (folder / "adventure_words.voc").read_text(encoding="utf-8").lower()))
+    for line in (folder / "play.intent").read_text(encoding="utf-8").splitlines():
+        if "{adventure}" in line:
+            beside = re.sub(r"^\([^)]*\)", "", line.replace("{adventure}", ""))      # not the verbs
+            assert words & set(re.findall(r"\w+", beside.lower())), line
+    named = (folder / "named.intent").read_text(encoding="utf-8").splitlines()     # filled with the names there are
+    assert len(named) >= 2 and all("{adventure}" in line for line in named)
+
+
+@pytest.mark.parametrize("lang", LANGS)
 def test_control_panel_texts(lang):
     page = (ROOT / "controlpanel.json").read_text(encoding="utf-8")
     wanted = set(re.findall(r'"(adventure\.[\w.]+)"', page))

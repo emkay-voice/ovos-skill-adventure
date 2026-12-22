@@ -34,6 +34,7 @@ from ovos_utils import classproperty
 from ovos_utils.process_utils import RuntimeRequirements
 from ovos_utils.ocp import MediaEntry, MediaType, PlaybackType, PlayerState, Playlist
 from ovos_workshop.decorators import intent_handler, ocp_featured_media, ocp_search
+from ovos_workshop.resource_files import ResourceFile
 from ovos_workshop.skills.common_play import OVOSCommonPlaybackSkill
 from ovos_workshop.skills.converse import ConversationalSkill
 
@@ -45,6 +46,9 @@ BUS = "ovos.adventure."
 ICON = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-adventure/main/icon.png"
 #: how speech to text may write "Emkay" - the adventures' names often start with it
 _EMKAY = re.compile(r"\b(?:em ?k[ae][yjie]?|em ?kay|m ?kay|m ?k|emkai|emkej|emkey|emke|emca[yi]?)\b")
+
+#: the ways the same is written, for the intent that knows the adventures' names
+EMKAY_WRITTEN = ("m k", "em kay", "emkai")
 
 
 def spoken(text):
@@ -73,6 +77,8 @@ class AdventureSkill(PatientListening, ConversationalSkill, OVOSCommonPlaybackSk
         self._music = None             # what the band plays now
         self._orientation = None       # "portrait" or "landscape", as the screen says
         self._lock = threading.Lock()
+        self._named = {}               # lang -> the lines of named.intent, with the names
+        self._name_handler = False
         kwargs.setdefault("supported_media", list(MediaType))   # OCP may not know it is a game
         kwargs.setdefault("skill_voc_filename", "adventure_skill")
         kwargs.setdefault("skill_icon", ICON)
@@ -96,7 +102,7 @@ class AdventureSkill(PatientListening, ConversationalSkill, OVOSCommonPlaybackSk
         self.bus.emit(Message(BUS + "discover"))
         # an adventure installed from the store or the control panel: found at once, no restart
         self.add_event("ovos.pip.install.complete", self.handle_installed)
-        self._ocp_keywords()
+        self._know_names()
 
     # -- the screen: standing or lying -----------------------------------------
 
@@ -140,19 +146,28 @@ class AdventureSkill(PatientListening, ConversationalSkill, OVOSCommonPlaybackSk
         said = f" {normalize(utterance)} "
         return any(f" {normalize(w)} " in said for w in self._words()[key])
 
+    def _from_the_start(self, utterance):
+        """"Start over", and "start the adventure over" with the adventure in between."""
+        said = normalize(utterance).split()
+        for phrase in self._words()["restart"]:
+            rest = iter(said)
+            if all(word in rest for word in normalize(phrase).split()):
+                return True
+        return False
+
     # -- the adventures -----------------------------------------------------------
 
     def handle_register(self, message):
         try:
             adventure_id = self.library.register(message.data)
-            self._ocp_keywords()
+            self._know_names()
             self.bus.emit(message.response({"id": adventure_id}))
         except ValueError as e:
             self.bus.emit(message.response({"error": str(e)}))
 
     def handle_installed(self, message=None):
         self.library.discover()
-        self._ocp_keywords()
+        self._know_names()
 
     def handle_unregister(self, message):
         self.bus.emit(message.response({"removed": self.library.unregister(message.data.get("id"))}))
@@ -218,7 +233,35 @@ class AdventureSkill(PatientListening, ConversationalSkill, OVOSCommonPlaybackSk
             adventure = self._ask_which(adventures)
             if adventure is None:
                 return
-        self.start(adventure, fresh=self._match(message.data.get("utterance", ""), "restart"))
+        self.start(adventure, fresh=self._from_the_start(message.data.get("utterance", "")))
+
+    def _name_intent(self):
+        """named.intent's lines ("(play|start) {adventure}") with the names of the adventures
+        there are, so "continue the sunken ship" is the skill's and "start a timer" never is."""
+        names = [name for name, _ in list(self.intent_service.registered_intents)]
+        # an older ovos-workshop has the file's ending in the intent's name
+        intent = f"{self.skill_id}:named" + (".intent" if "play.intent" in names else "")
+        for lang in self.native_langs:
+            found = ResourceFile(self.load_lang(self.res_dir, lang).types.intent, "named.intent").file_path
+            lines = Path(found).read_text(encoding="utf-8").split("\n") if found else []
+            samples = [line.replace("{adventure}", name) for line in lines if line.strip()
+                       for name in self._spoken_names(lang)]
+            if samples and samples != self._named.get(lang):
+                self._named[lang] = samples
+                path = Path(self.file_system.path) / f"named_{lang}.intent"
+                path.write_text("\n".join(samples) + "\n", encoding="utf-8")
+                self.intent_service.register_padatious_intent(intent, str(path), lang)
+        if self._named and not self._name_handler:
+            self._name_handler = True
+            self.add_event(intent, self.handle_play, "mycroft.skill.handler", activation=True, is_intent=True)
+
+    def _spoken_names(self, lang):
+        """The adventures' names in this language, with "Emkay" as speech to text may write it too."""
+        names = {normalize(n) for a in self.library.all(lang) for n in a.names()} - {""}
+        for name in list(names):
+            if "emkay" in name:
+                names.update(name.replace("emkay", written) for written in EMKAY_WRITTEN)
+        return sorted(names)
 
     def _ask_which(self, adventures):
         """"Which adventure? I have ..." - and the answer picks it."""
@@ -235,6 +278,11 @@ class AdventureSkill(PatientListening, ConversationalSkill, OVOSCommonPlaybackSk
         self.speak(self._say("list", list=self._join([a.title for a in adventures])))
 
     # -- OCP: "play ..." -------------------------------------------------------------------
+
+    def _know_names(self):
+        """The adventures there are now, by name, for the skill's own intent and for OCP."""
+        self._name_intent()
+        self._ocp_keywords()
 
     def _ocp_keywords(self):
         """Adventure names as OCP game names, so OCP knows "play the dragon's egg" is a game."""
