@@ -1,7 +1,5 @@
 vamos jogar uma aventura
 (jogar|começar) uma aventura
-(jogar|começar) {adventure}
-(continuar|continue|continua) {adventure}
 continuar a aventura
 quero jogar uma aventura
 (jogar|começar) aventura {adventure}

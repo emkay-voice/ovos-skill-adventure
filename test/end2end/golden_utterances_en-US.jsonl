@@ -4,3 +4,4 @@
 {"utterance": "let's play an adventure", "lang": "en-US", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
 {"utterance": "play an adventure", "lang": "en-US", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
 {"utterance": "start an adventure", "lang": "en-US", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
+{"utterance": "start the adventure over", "lang": "en-US", "skill_id": "ovos-skill-adventure.emkay-voice", "intent_label": "play.intent", "machine_generated": true}
