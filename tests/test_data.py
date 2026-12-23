@@ -50,6 +50,16 @@ def test_no_line_is_only_a_verb_and_any_name(lang):
 
 
 @pytest.mark.parametrize("lang", LANGS)
+def test_every_line_has_a_word_play_requires(lang):
+    """play.required: without "adventure" or "game" it is never play.intent – Padatious
+    guessed "start een timer van vijf minuten" was. So every line has to say one."""
+    folder = ROOT / "locale" / lang
+    words = [w for w in (folder / "play.required").read_text(encoding="utf-8").splitlines() if w]
+    for line in (folder / "play.intent").read_text(encoding="utf-8").splitlines():
+        assert not line or any(re.search(rf"\b{re.escape(w)}\b", line) for w in words), line
+
+
+@pytest.mark.parametrize("lang", LANGS)
 def test_control_panel_texts(lang):
     page = (ROOT / "controlpanel.json").read_text(encoding="utf-8")
     wanted = set(re.findall(r'"(adventure\.[\w.]+)"', page))
