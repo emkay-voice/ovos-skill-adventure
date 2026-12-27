@@ -80,19 +80,45 @@ Two ways:
 
 ## Settings
 
-In the control panel (*Adventures*, under Everyday): see the adventures installed and the saved games,
-start one on the device, start over, stop – and:
+In the control panel (*Adventures*): see the adventures installed and the saved games, start one on
+the device, start over, stop, and change the settings below.
 
-- **Show pictures** – on.
-- **Music from the jam band** – on, at **20 %** (30 % is the adventure's own volume, 60 % twice that). It is background music: low, and never turned down while Emkay speaks.
-- **Layout** – `auto` (as the screen stands), `portrait` or `landscape`.
+The music is background music: low, and never turned down while Emkay speaks. Your move is heard
+without the wake word, however long you think – the listener's hybrid mode, through
+[ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening). After a quiet
+while it says "take your time", then "are you still there?", and then the game waits, saved, for
+the wake word. On a device that hears its own music as words (one without echo cancellation), turn
+`listen_during_music` off.
 
-**Time to think** (`answer_seconds`, 60 seconds): your move is heard without the wake word,
-however long you think – the listener's hybrid mode, through [ovos-patient-listening](https://github.com/emkay-voice/ovos-patient-listening). After a quiet while it says "take your time", then "are you
-still there?", and then the game waits, saved, for the wake word.
+## Without the control panel
 
-**Listen without the wake word while the music plays** (`listen_during_music`, on): turn it off on a
-device that hears its own music as words (one without echo cancellation).
+The settings are in `~/.config/mycroft/skills/ovos-skill-adventure.emkay-voice/settings.json`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `pictures` | `true` | Show each room as a picture |
+| `music` | `true` | Background music from the jam band |
+| `music_volume` | `20` | How loud the music is, 5–100. 30 is the adventure's own volume |
+| `layout` | `"auto"` | `"auto"` (as the screen stands), `"portrait"` or `"landscape"` |
+| `listen_during_music` | `true` | Hear your move without the wake word while the music plays |
+| `answer_seconds` | `60` | How long it waits for your move before it says "take your time" |
+| `break_seconds` | `600` | After "I need a break": how long it listens for "ready" before it wants the wake word |
+| `calm` | not set | `true` gives half as long again to answer. Not set, it follows the learner in [ovos-teacher-core](https://github.com/emkay-voice/ovos-teacher-core), if you have it |
+
+For example, no music and more time to think:
+
+```json
+{
+  "music": false,
+  "answer_seconds": 120
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep
+the rest. Changes work at once.
+
+The adventures are plugins with no settings of their own: install one to have it
+(`pip install ovos-adventure-plugin-sunken-ship`), uninstall it to be rid of it.
 
 ## For developers
 
